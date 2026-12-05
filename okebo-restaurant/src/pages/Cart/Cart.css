@@ -1,0 +1,121 @@
+/* Cart.css */
+
+.cart-page {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 4rem 2rem;
+  min-height: 50vh;
+}
+
+/* The empty cart message, centered */
+.cart-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 3rem 0;
+  text-align: center;
+}
+
+/* Two columns: the dishes (wider) and the summary (narrower) */
+.cart-layout {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 3rem;
+  align-items: start;
+}
+
+.cart-list {
+  list-style: none;
+}
+
+/* Each row: dish info, quantity buttons, row total, remove button */
+.cart-item {
+  display: grid;
+  grid-template-columns: 1fr auto auto auto;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1.25rem 0;
+  border-bottom: 1px solid rgba(43, 27, 18, 0.15);
+}
+
+.cart-item-name {
+  font-size: 1.3rem;
+}
+.cart-item-price {
+  font-size: 0.9rem;
+  opacity: 0.7;
+}
+
+.cart-item-quantity {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+/* The round buttons: minus, plus and the trash can */
+.cart-item-quantity button,
+.cart-item-remove {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  font-size: 1rem;
+  color: var(--color-primary);
+  background-color: transparent;
+  border: 1px solid var(--color-primary);
+  border-radius: 50%;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+.cart-item-quantity button:hover,
+.cart-item-remove:hover {
+  background-color: var(--color-primary);
+  color: var(--color-cream);
+}
+
+.cart-item-subtotal {
+  min-width: 4.5rem;
+  font-weight: 600;
+  text-align: right;
+}
+
+/* The summary box */
+.cart-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.5rem;
+  background-color: #fffdf9;
+  border: 1px solid rgba(43, 27, 18, 0.12);
+  border-radius: 8px;
+}
+.cart-summary-title {
+  font-size: 1.5rem;
+}
+.cart-summary-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+.cart-summary-note {
+  font-size: 0.9rem;
+  opacity: 0.7;
+}
+.cart-summary .btn {
+  text-align: center;
+}
+
+/* On small screens: summary below the dishes, and each row wraps onto two lines */
+@media (max-width: 768px) {
+  .cart-layout {
+    grid-template-columns: 1fr;
+  }
+  .cart-item {
+    grid-template-columns: 1fr auto;
+  }
+}

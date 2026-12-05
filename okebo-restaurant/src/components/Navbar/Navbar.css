@@ -1,0 +1,146 @@
+/* Navbar.css */
+
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 10; /* keeps the navbar above everything else */
+
+  display: flex; /* puts the 3 parts in a row */
+  justify-content: space-between; /* logo left, links middle, button right */
+  align-items: center; /* centers them vertically */
+  padding: 1.5rem 2rem;
+
+  color: var(
+    --color-cream
+  ); /* light text, because the background will be dark */
+  transition:
+    background-color 0.3s ease,
+    padding 0.3s ease;
+}
+
+.navbar-logo {
+  font-family: var(--font-heading);
+  font-size: 1.8rem;
+}
+
+.navbar-links {
+  display: flex;
+  gap: 2rem; /* space between the links */
+}
+
+/* Links turn gold when the mouse is over them */
+.navbar-links a {
+  transition: color 0.2s ease;
+}
+.navbar-links a:hover {
+  color: var(--color-secondary);
+}
+/* Applied only after the user scrolls down (the class we add in Navbar.jsx) */
+.navbar-scrolled {
+  background-color: rgba(
+    30,
+    18,
+    11,
+    0.95
+  ); /* dark cocoa, slightly see-through */
+  backdrop-filter: blur(6px); /* soft blur of what is behind the bar */
+  padding: 1rem 2rem; /* the bar gets a little slimmer */
+}
+
+/* ---------- Mobile menu ---------- */
+
+/* On large screens, hide the hamburger button and the extra mobile button */
+.navbar-toggle {
+  display: none;
+  background: none;
+  border: none;
+  color: var(--color-cream);
+  font-size: 1.8rem;
+  cursor: pointer;
+}
+.navbar-links .navbar-reserve-mobile {
+  display: none;
+}
+
+/* The button inside the menu should not turn gold-on-gold when hovered */
+.navbar-links .btn:hover {
+  color: var(--color-dark);
+}
+
+/* These rules apply only when the screen is 768px wide or narrower */
+@media (max-width: 768px) {
+  /* Show the hamburger button */
+  .navbar-toggle {
+    display: block;
+    /* was ".navbar > .btn": the button now lives inside .navbar-actions */
+    .navbar-actions .btn {
+      display: none;
+    }
+  }
+
+  /* Hide the normal Reserve button (a direct child of the navbar) */
+  .navbar > .btn {
+    display: none;
+  }
+
+  /* The links become a dropdown panel under the bar, hidden until opened */
+  .navbar-links {
+    display: none;
+    position: absolute;
+    top: 100%; /* directly below the navbar */
+    left: 0;
+    width: 100%;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 2rem;
+    background-color: rgba(30, 18, 11, 0.97);
+  }
+
+  /* When the "open" class is on, show the panel */
+  .navbar-links.open {
+    display: flex;
+  }
+
+  /* Show the mobile copy of the button inside the panel */
+  .navbar-links .navbar-reserve-mobile {
+    display: inline-block;
+  }
+}
+/* ---------- Cart icon and actions group ---------- */
+
+.navbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.navbar-cart {
+  position: relative; /* lets the badge be placed relative to the icon */
+  display: flex;
+  font-size: 1.6rem;
+  transition: color 0.2s ease;
+}
+.navbar-cart:hover {
+  color: var(--color-secondary);
+}
+
+/* The little circle with the number */
+.cart-badge {
+  position: absolute;
+  top: -8px;
+  right: -10px;
+  min-width: 1.2rem;
+  height: 1.2rem;
+  padding: 0 0.3rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-cream);
+  background-color: var(--color-primary);
+  border-radius: 999px;
+}

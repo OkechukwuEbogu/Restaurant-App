@@ -1,0 +1,40 @@
+/* Reservations.css */
+
+.reservations-page {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 4rem 2rem;
+  min-height: 50vh;
+}
+
+.reservations-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: start;
+}
+
+.reservations-text {
+  max-width: 420px;
+  margin-bottom: 1.5rem;
+}
+
+/* A simple list with small terracotta bullets */
+.reservations-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+.reservations-list li::before {
+  content: "•";
+  color: var(--color-primary);
+  margin-right: 0.6rem;
+}
+
+@media (max-width: 768px) {
+  .reservations-grid {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+}

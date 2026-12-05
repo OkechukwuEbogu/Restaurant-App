@@ -1,0 +1,137 @@
+/* Menu.css - styles for the menu page */
+
+.menu-page {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 4rem 2rem;
+  min-height: 50vh; /* keeps the footer from jumping up while the page is mostly empty */
+}
+/* One block per category */
+.menu-section {
+  margin-bottom: 4rem;
+}
+.menu-section-title {
+  font-size: 2rem;
+  color: var(--color-primary);
+  padding-bottom: 0.5rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 2px solid var(--color-primary);
+}
+
+/* Cards: as many columns as fit, each at least 280px wide */
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+/* ---------- Search and category filter ---------- */
+
+.menu-filters {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin-bottom: 3rem;
+}
+
+.menu-search {
+  width: 100%;
+  max-width: 480px;
+  padding: 0.8rem 1.2rem;
+  font-family: var(
+    --font-body
+  ); /* form fields don't inherit the page font by default */
+  font-size: 1rem;
+  color: var(--color-text);
+  background-color: #fffdf9;
+  border: 1px solid rgba(43, 27, 18, 0.2);
+  border-radius: 999px; /* pill shape, like our buttons */
+}
+.menu-search:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(156, 61, 27, 0.15);
+}
+
+/* The row of category buttons, wrapping onto a second line on small screens */
+.menu-categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.category-button {
+  padding: 0.6rem 1.4rem;
+  font-family: inherit;
+  font-size: 1rem;
+  color: var(--color-primary);
+  background-color: transparent;
+  border: 1px solid var(--color-primary);
+  border-radius: 999px;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+.category-button:hover {
+  background-color: rgba(156, 61, 27, 0.1);
+}
+
+/* The selected category is filled in */
+.category-button.active {
+  background-color: var(--color-primary);
+  color: var(--color-cream);
+}
+
+/* Message shown when nothing matches */
+.menu-empty {
+  text-align: center;
+  padding: 3rem 0;
+  opacity: 0.7;
+}
+/* ---------- Dietary and price filters ---------- */
+
+.menu-extra-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.5rem 2.5rem; /* 1.5rem between rows, 2.5rem between items */
+}
+
+.diet-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+}
+.diet-option {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-transform: capitalize; /* "gluten-free" shows as "Gluten-free" */
+  cursor: pointer;
+}
+
+.price-filter {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.price-filter input {
+  width: 160px;
+}
+
+/* Colors the checkboxes and the slider with our primary color */
+.diet-option input,
+.price-filter input {
+  accent-color: var(--color-primary);
+}
+
+/* A button that looks like a link */
+.clear-button {
+  font-family: inherit;
+  font-size: 0.95rem;
+  color: var(--color-primary);
+  background: none;
+  border: none;
+  text-decoration: underline;
+  cursor: pointer;
+}

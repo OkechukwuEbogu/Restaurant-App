@@ -1,0 +1,34 @@
+/* variables.css - only the values we reuse everywhere */
+:root {
+  /* Brand colors */
+  --color-primary: #9c3d1b; /* terracotta: buttons, accents on light backgrounds */
+  --color-secondary: #d9a441; /* gold: eyebrow labels, accent words, stars */
+  --color-tertiary: #2f5d3a; /* leaf green: dietary tags, success states */
+
+  /* Neutrals */
+  --color-cream: #f7f0e4; /* light section background */
+  --color-dark: #1e120b; /* dark cocoa: dark sections, navbar */
+  --color-text: #2b1b12; /* body text on light backgrounds */
+
+  /* Fonts */
+  --font-heading: "Playfair Display", serif;
+  --font-body: "Inter", sans-serif;
+
+  /* Dark overlay laid on top of photos: heavy on the left (where text sits), lighter on the right */
+  --overlay-dark: linear-gradient(
+    to right,
+    rgba(30, 18, 11, 0.92) 0%,
+    rgba(30, 18, 11, 0.75) 45%,
+    rgba(30, 18, 11, 0.5) 100%
+  );
+}
+
+/* On small screens the text spans the full width, so darken evenly instead */
+@media (max-width: 768px) {
+  :root {
+    --overlay-dark: linear-gradient(
+      rgba(30, 18, 11, 0.85),
+      rgba(30, 18, 11, 0.85)
+    );
+  }
+}

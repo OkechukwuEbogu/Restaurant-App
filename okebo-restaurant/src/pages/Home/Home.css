@@ -1,0 +1,391 @@
+/* Home.css - styles for the home page sections */
+
+/* The hero fills the whole screen height */
+/* Home.css - styles for the home page sections */
+
+.hero {
+  /* The photo for this section. global.css puts the dark gradient on top of it.
+     The path starts from this file's folder (src/pages/Home/) and goes up two levels. */
+  --section-image: url("../../assets/images/hero.jpg");
+
+  min-height: 100vh; /* fills the whole screen height */
+  display: flex;
+  align-items: center; /* centers the content vertically */
+  padding: 6rem 2rem 4rem; /* extra space on top so the navbar doesn't cover the text */
+
+  background-color: var(
+    --color-dark
+  ); /* shows while the photo is still loading */
+}
+
+/* Keeps the text from stretching across very wide screens */
+.hero-content {
+  max-width: 1100px;
+  width: 100%;
+  margin: 0 auto; /* centers the block, text inside stays left-aligned */
+}
+
+.hero h1 {
+  /* clamp(smallest, preferred, largest): the size grows with the screen width
+     but never goes below 2.8rem or above 5rem */
+  font-size: clamp(2.8rem, 7vw, 5rem);
+  line-height: 1.05;
+  max-width: 700px;
+  margin: 1rem 0 1.5rem;
+}
+
+.hero-text {
+  max-width: 520px;
+  font-size: 1.1rem;
+}
+
+/* The two buttons sit side by side and wrap onto two lines on small screens */
+.hero-buttons {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-top: 2rem;
+}
+/* ---------- Highlights section ---------- */
+
+.highlights {
+  padding: 5rem 2rem;
+  background-color: var(--color-cream);
+}
+
+/* Same self-adjusting grid as the footer: 4 in a row, fewer when the screen is narrow */
+.highlights-grid {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 3rem 2rem; /* 3rem between rows, 2rem between columns */
+  text-align: center;
+}
+
+/* The icon is an SVG that scales with the text size, so font-size sets how big it is
+   and color sets what color it is */
+.highlight-icon {
+  font-size: 3.5rem;
+  line-height: 1;
+  color: var(--color-primary);
+  margin-bottom: 1rem;
+  transition: transform 0.3s ease;
+}
+
+/* Small lift when the mouse is over a highlight */
+.highlight:hover .highlight-icon {
+  transform: translateY(-4px);
+}
+
+.highlight-title {
+  font-size: 1.5rem;
+  text-transform: uppercase;
+  color: var(--color-primary);
+}
+
+.highlight-subtitle {
+  font-size: 0.85rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+}
+/* ---------- Featured dish section ---------- */
+
+.featured {
+  --section-image: url("../../assets/images/featured.jpg");
+
+  /* The text is on the RIGHT this time, so we flip the gradient: darkest on the right.
+     This replaces the --overlay-dark from :root, but only for this section. */
+  --overlay-dark: linear-gradient(
+    to left,
+    rgba(30, 18, 11, 0.92) 0%,
+    rgba(30, 18, 11, 0.75) 45%,
+    rgba(30, 18, 11, 0.35) 100%
+  );
+
+  min-height: 80vh;
+  display: flex;
+  align-items: center;
+  padding: 6rem 2rem;
+  background-color: var(--color-dark); /* fallback while the photo loads */
+}
+
+.featured-content {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* margin-left: auto pushes this block to the right side of the container */
+.featured-text {
+  max-width: 480px;
+  margin-left: auto;
+}
+
+.featured-description {
+  margin-bottom: 2rem;
+}
+
+/* On small screens the text covers the photo, so go back to an even dark overlay */
+@media (max-width: 768px) {
+  .featured {
+    --overlay-dark: linear-gradient(
+      rgba(30, 18, 11, 0.85),
+      rgba(30, 18, 11, 0.85)
+    );
+  }
+}
+/* ---------- Chef's selection section ---------- */
+
+.selection {
+  padding: 6rem 2rem;
+  background-color: var(--color-cream);
+}
+
+/* Two equal columns, with the intro on the left and the menu on the right */
+.selection-grid {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: start; /* both columns start at the top */
+}
+
+.selection-text {
+  max-width: 420px;
+  margin-bottom: 2rem;
+}
+
+.selection-image {
+  width: 100%;
+  margin-top: 2.5rem;
+  aspect-ratio: 7 / 5; /* keeps the photo's shape the same whatever its original size */
+  object-fit: cover; /* crops the photo to fill the shape instead of squashing it */
+  border-radius: 4px;
+}
+
+/* Category title with a line under it */
+.menu-group {
+  margin-bottom: 2.5rem;
+}
+.menu-group-title {
+  font-size: 1.8rem;
+  text-transform: uppercase;
+  color: var(--color-primary);
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--color-primary);
+}
+
+/* The list of dishes */
+.menu-list {
+  list-style: none; /* removes the bullet points */
+}
+.menu-item {
+  padding: 0.9rem 0;
+  border-bottom: 1px solid rgba(43, 27, 18, 0.15); /* faint line between dishes */
+}
+.menu-item:last-child {
+  border-bottom: none; /* no line after the last dish */
+}
+
+/* Name on the left, price pushed to the right */
+.menu-item-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.menu-item-name {
+  font-weight: 600;
+  transition: color 0.2s ease;
+}
+.menu-item-price {
+  font-weight: 600;
+  color: var(--color-primary);
+}
+.menu-item-description {
+  font-size: 0.95rem;
+  opacity: 0.85;
+}
+
+/* The dish name turns terracotta when the mouse is over a row */
+.menu-item:hover .menu-item-name {
+  color: var(--color-primary);
+}
+
+/* On small screens, stack the two columns */
+@media (max-width: 768px) {
+  .selection-grid {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+}
+
+/* ---------- Our Story section ---------- */
+
+.story {
+  --section-image: url("../../assets/images/story.jpg");
+  /* No --overlay-dark here: the default from :root is already dark on the left,
+     which is where the text is. */
+
+  min-height: 90vh;
+  display: flex;
+  align-items: center;
+  padding: 6rem 2rem;
+  background-color: var(--color-dark); /* fallback while the photo loads */
+}
+
+.story-content {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* Keeps the text on the left side so the subject of the photo stays visible */
+.story-text {
+  max-width: 520px;
+}
+
+.story-paragraph {
+  margin-bottom: 1rem;
+}
+/* ---------- Gallery section ---------- */
+
+.gallery {
+  padding: 6rem 2rem;
+  background-color: var(--color-cream);
+}
+
+.gallery-container {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* A grid with 6 equal columns. Each of the first 3 photos spans 2 columns (3 photos per row),
+   and the photos from the 4th onward span 3 columns (2 wider photos per row). */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 1rem;
+  margin-top: 2rem;
+}
+.gallery-item {
+  grid-column: span 2;
+  overflow: hidden; /* hides the part of the photo that grows past the box on hover */
+  border-radius: 4px;
+}
+.gallery-item:nth-child(n + 4) {
+  grid-column: span 3; /* the 4th photo and every one after it */
+}
+
+/* Every photo has the same height; object-fit crops it to fill the box instead of squashing it */
+.gallery-item img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+/* Slow zoom when the mouse is over a photo */
+.gallery-item:hover img {
+  transform: scale(1.05);
+}
+
+/* On small screens: 2 photos per row, and the last one spans the full width */
+@media (max-width: 768px) {
+  .gallery-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .gallery-item,
+  .gallery-item:nth-child(n + 4) {
+    grid-column: span 1;
+  }
+  .gallery-item:last-child {
+    grid-column: span 2;
+  }
+  .gallery-item img {
+    height: 200px;
+  }
+}
+/* ---------- Testimonial section ---------- */
+
+.testimonial {
+  --section-image: url("../../assets/images/testimonial.jpg");
+
+  /* The text is centered, so use an even dark layer instead of a left-to-right gradient.
+     A gradient with the same color at both ends is just a flat tint. */
+  --overlay-dark: linear-gradient(rgba(30, 18, 11, 0.8), rgba(30, 18, 11, 0.8));
+
+  padding: 7rem 2rem;
+  text-align: center;
+  background-color: var(--color-dark); /* fallback while the photo loads */
+}
+
+.testimonial-content {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* The five stars in a centered row */
+.testimonial-stars {
+  display: flex;
+  justify-content: center;
+  gap: 0.4rem;
+  font-size: 1.2rem; /* react-icons size follows the font size */
+  color: var(--color-secondary); /* gold */
+  margin-bottom: 2rem;
+}
+
+.testimonial-quote {
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-size: clamp(1.6rem, 4vw, 2.6rem);
+  line-height: 1.3;
+  margin-bottom: 2rem;
+}
+
+.testimonial-name {
+  font-weight: 600;
+}
+
+.testimonial-role {
+  font-size: 0.9rem;
+  opacity: 0.7;
+}
+/* ---------- Reservation section ---------- */
+
+.booking {
+  padding: 6rem 2rem;
+  background-color: var(--color-cream);
+}
+
+/* Two equal columns: intro and photo on the left, form on the right */
+.booking-grid {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: start;
+}
+
+.booking-text {
+  max-width: 420px;
+  margin-bottom: 2rem;
+}
+
+.booking-image {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+/* On small screens, the form drops below the photo */
+@media (max-width: 768px) {
+  .booking-grid {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+}

@@ -1,0 +1,73 @@
+/* MenuCard.css */
+
+.menu-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 1.5rem;
+  background-color: #fffdf9;
+  border: 1px solid rgba(43, 27, 18, 0.12);
+  border-radius: 8px;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+/* The card lifts and gets a soft shadow on hover */
+.menu-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(43, 27, 18, 0.12);
+}
+
+/* Name on the left, price on the right */
+.menu-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+}
+.menu-card-name {
+  font-size: 1.4rem;
+}
+.menu-card-price {
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+.menu-card-ingredients {
+  font-size: 0.9rem;
+  opacity: 0.75;
+}
+
+/* The dietary tags: small green pills at the bottom of the card */
+.menu-card-tags {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.menu-card-tag {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  background-color: var(--color-tertiary);
+  color: var(--color-cream);
+}
+/* The footer sits at the bottom of every card, so the buttons line up across a row */
+.menu-card-footer {
+  margin-top: auto;
+  padding-top: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* ".menu-card .menu-card-button" is more specific than ".btn", so these values win */
+.menu-card .menu-card-button {
+  align-self: flex-start; /* keeps the button its natural width */
+  padding: 0.6rem 1.4rem;
+  font-family: inherit; /* real <button> elements need their font set by hand */
+  font-size: 0.95rem;
+}

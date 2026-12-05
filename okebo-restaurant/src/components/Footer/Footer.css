@@ -1,0 +1,45 @@
+/* Footer.css */
+
+.footer {
+  background-color: var(--color-dark); /* same dark cocoa as the navbar */
+  color: var(--color-cream);
+  padding: 4rem 2rem 2rem;
+}
+
+/* The columns sit in a grid */
+.footer-grid {
+  max-width: 1100px; /* stops the content from stretching too wide on big screens */
+  margin: 0 auto; /* centers the grid */
+  display: grid;
+  /* Each column is at least 200px wide. When there isn't room for 4 in a row,
+     the extra columns wrap onto new rows automatically (no media query needed). */
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 2rem;
+}
+
+.footer-brand {
+  font-size: 2rem;
+  margin-bottom: 0.75rem;
+}
+
+.footer-title {
+  font-size: 1.1rem;
+  color: var(--color-secondary); /* gold headings */
+  margin-bottom: 0.75rem;
+}
+
+/* The text in the columns is slightly softer than pure cream */
+.footer-column p {
+  opacity: 0.85;
+}
+
+/* The thin line with the copyright */
+.footer-bottom {
+  max-width: 1100px;
+  margin: 3rem auto 0;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(247, 240, 228, 0.2); /* faint cream line */
+  text-align: center;
+  font-size: 0.85rem;
+  opacity: 0.7;
+}

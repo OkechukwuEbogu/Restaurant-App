@@ -1,0 +1,829 @@
+// server.js - Main backend file for Okebo Restaurant
+
+import "dotenv/config";
+import express from "express";
+import cors from "cors";
+import bcrypt from "bcryptjs";
+import pool from "./config/db.js";
+
+const app = express();
+const PORT = process.env.PORT || 5000;
+
+// Middleware
+app.use(express.json());
+app.use(cors());
+
+// --------------------------------------------------
+// HELPER FUNCTIONS
+// --------------------------------------------------
+
+// Convert menu information from MySQL into the format
+// expected by the React frontend.
+function formatMenuItem(item) {
+  return {
+    ...item,
+    id: item.menu_item_id,
+    ingredients:
+      typeof item.ingredients === "string"
+        ? JSON.parse(item.ingredients)
+        : item.ingredients || [],
+    dietary:
+      typeof item.dietary_info === "string"
+        ? JSON.parse(item.dietary_info)
+        : item.dietary_info || [],
+    price: Number(item.price),
+    available: Boolean(item.is_available),
+  };
+}
+
+// --------------------------------------------------
+// HOME ROUTE
+// --------------------------------------------------
+
+app.get("/", (req, res) => {
+  res.send("Okebo Restaurant API is running!");
+});
+
+// --------------------------------------------------
+// USER SIGNUP
+// --------------------------------------------------
+
+app.post("/api/signup", async (req, res) => {
+  try {
+    const { email, password } = req.body;
+
+    // Check that the required fields were provided.
+    if (!email || !password) {
+      return res.status(400).json({
+        message: "Email and password are required.",
+      });
+    }
+
+    if (typeof email !== "string" || typeof password !== "string") {
+      return res.status(400).json({
+        message: "Email and password must be text.",
+      });
+    }
+
+    if (password.length < 8) {
+      return res.status(400).json({
+        message: "Password must be at least 8 characters.",
+      });
+    }
+
+    // Check whether the email is already registered.
+    const [existingUsers] = await pool.execute(
+      "SELECT user_id FROM users WHERE email = ?",
+      [email],
+    );
+
+    if (existingUsers.length > 0) {
+      return res.status(409).json({
+        message: "This email is already registered.",
+      });
+    }
+
+    // Hash the password before saving it.
+    const passwordHash = await bcrypt.hash(password, 10);
+
+    // Public signup always creates a customer account.
+    const [result] = await pool.execute(
+      "INSERT INTO users (email, password_hash, role) VALUES (?, ?, ?)",
+      [email, passwordHash, "customer"],
+    );
+
+    res.status(201).json({
+      message: "Account created successfully.",
+      userId: result.insertId,
+    });
+  } catch (error) {
+    console.error("Signup error:", error);
+
+    res.status(500).json({
+      message: "An error occurred during signup.",
+    });
+  }
+});
+
+// --------------------------------------------------
+// USER SIGNIN
+// --------------------------------------------------
+
+app.post("/api/signin", async (req, res) => {
+  try {
+    const { email, password } = req.body;
+
+    if (!email || !password) {
+      return res.status(400).json({
+        message: "Email and password are required.",
+      });
+    }
+
+    // Find the user using their email.
+    const [users] = await pool.execute("SELECT * FROM users WHERE email = ?", [
+      email,
+    ]);
+
+    if (users.length === 0) {
+      return res.status(401).json({
+        message: "Invalid email or password.",
+      });
+    }
+
+    const user = users[0];
+
+    // Compare the submitted password with the stored password hash.
+    const passwordMatches = await bcrypt.compare(password, user.password_hash);
+
+    if (!passwordMatches) {
+      return res.status(401).json({
+        message: "Invalid email or password.",
+      });
+    }
+
+    // Return basic user information after successful signin.
+    res.json({
+      message: "Signin successful.",
+      userId: user.user_id,
+      email: user.email,
+      role: user.role,
+    });
+  } catch (error) {
+    console.error("Signin error:", error);
+
+    res.status(500).json({
+      message: "An error occurred during signin.",
+    });
+  }
+});
+
+// --------------------------------------------------
+// MENU ROUTES
+// --------------------------------------------------
+
+// GET: Retrieve available menu items.
+app.get("/api/menu", async (req, res) => {
+  try {
+    const [items] = await pool.execute(
+      "SELECT * FROM menu_items WHERE is_available = TRUE ORDER BY menu_item_id",
+    );
+
+    res.json(items.map(formatMenuItem));
+  } catch (error) {
+    console.error("Get menu error:", error);
+
+    res.status(500).json({
+      message: "Could not retrieve menu items.",
+    });
+  }
+});
+
+// GET: Retrieve all menu items, including unavailable ones.
+app.get("/api/menu/all", async (req, res) => {
+  try {
+    const [items] = await pool.execute(
+      "SELECT * FROM menu_items ORDER BY menu_item_id",
+    );
+
+    res.json(items.map(formatMenuItem));
+  } catch (error) {
+    console.error("Get all menu error:", error);
+
+    res.status(500).json({
+      message: "Could not retrieve menu items.",
+    });
+  }
+});
+
+// POST: Add a new menu item.
+app.post("/api/menu", async (req, res) => {
+  try {
+    const {
+      name,
+      category,
+      description,
+      ingredients,
+      price,
+      dietary,
+      available,
+    } = req.body;
+
+    if (
+      !name ||
+      !category ||
+      price === undefined ||
+      !Array.isArray(ingredients) ||
+      !Array.isArray(dietary) ||
+      !Number.isFinite(Number(price)) ||
+      Number(price) < 0
+    ) {
+      return res.status(400).json({
+        message: "Please provide valid menu item information.",
+      });
+    }
+
+    const [result] = await pool.execute(
+      `INSERT INTO menu_items
+      (name, category, description, ingredients, price, dietary_info, is_available)
+      VALUES (?, ?, ?, ?, ?, ?, ?)`,
+      [
+        name,
+        category,
+        description || "",
+        JSON.stringify(ingredients),
+        Number(price),
+        JSON.stringify(dietary),
+        available === undefined ? true : Boolean(available),
+      ],
+    );
+
+    res.status(201).json({
+      message: "Menu item added successfully.",
+      menuItemId: result.insertId,
+    });
+  } catch (error) {
+    console.error("Add menu item error:", error);
+
+    res.status(500).json({
+      message: "Could not add menu item.",
+    });
+  }
+});
+
+// PUT: Update an existing menu item.
+app.put("/api/menu/:id", async (req, res) => {
+  try {
+    const {
+      name,
+      category,
+      description,
+      ingredients,
+      price,
+      dietary,
+      available,
+    } = req.body;
+
+    if (
+      !name ||
+      !category ||
+      price === undefined ||
+      !Array.isArray(ingredients) ||
+      !Array.isArray(dietary) ||
+      !Number.isFinite(Number(price)) ||
+      Number(price) < 0
+    ) {
+      return res.status(400).json({
+        message: "Please provide valid menu item information.",
+      });
+    }
+
+    const [result] = await pool.execute(
+      `UPDATE menu_items
+       SET name = ?, category = ?, description = ?,
+           ingredients = ?, price = ?, dietary_info = ?,
+           is_available = ?
+       WHERE menu_item_id = ?`,
+      [
+        name,
+        category,
+        description || "",
+        JSON.stringify(ingredients),
+        Number(price),
+        JSON.stringify(dietary),
+        available === undefined ? true : Boolean(available),
+        req.params.id,
+      ],
+    );
+
+    if (result.affectedRows === 0) {
+      const [existing] = await pool.execute(
+        "SELECT menu_item_id FROM menu_items WHERE menu_item_id = ?",
+        [req.params.id],
+      );
+
+      if (existing.length === 0) {
+        return res.status(404).json({
+          message: "Menu item not found.",
+        });
+      }
+    }
+
+    res.json({
+      message: "Menu item updated successfully.",
+    });
+  } catch (error) {
+    console.error("Update menu item error:", error);
+
+    res.status(500).json({
+      message: "Could not update menu item.",
+    });
+  }
+});
+
+// DELETE: Delete a menu item.
+app.delete("/api/menu/:id", async (req, res) => {
+  try {
+    const [result] = await pool.execute(
+      "DELETE FROM menu_items WHERE menu_item_id = ?",
+      [req.params.id],
+    );
+
+    if (result.affectedRows === 0) {
+      return res.status(404).json({
+        message: "Menu item not found.",
+      });
+    }
+
+    res.json({
+      message: "Menu item deleted successfully.",
+    });
+  } catch (error) {
+    console.error("Delete menu item error:", error);
+
+    if (error.code === "ER_ROW_IS_REFERENCED_2") {
+      return res.status(409).json({
+        message:
+          "This item is already part of an order. Mark it unavailable instead.",
+      });
+    }
+
+    res.status(500).json({
+      message: "Could not delete menu item.",
+    });
+  }
+});
+
+// --------------------------------------------------
+// ORDER ROUTES
+// --------------------------------------------------
+
+// POST: Create a new order.
+app.post("/api/orders", async (req, res) => {
+  let connection;
+
+  try {
+    const { user_id, order_type, delivery_address, items } = req.body;
+
+    if (
+      !user_id ||
+      !["pickup", "delivery"].includes(order_type) ||
+      !Array.isArray(items) ||
+      items.length === 0
+    ) {
+      return res.status(400).json({
+        message: "Please provide a valid user, order type and items.",
+      });
+    }
+
+    if (order_type === "delivery" && !delivery_address) {
+      return res.status(400).json({
+        message: "Delivery address is required.",
+      });
+    }
+
+    connection = await pool.getConnection();
+
+    // Start a transaction so the order and its items
+    // are saved together.
+    await connection.beginTransaction();
+
+    let totalAmount = 0;
+    const orderItems = [];
+
+    // Get the actual prices from the database.
+    for (const item of items) {
+      const quantity = Number(item.quantity);
+
+      if (!Number.isInteger(quantity) || quantity < 1) {
+        throw new Error("Each item must have a valid quantity.");
+      }
+
+      const [menuItems] = await connection.execute(
+        "SELECT menu_item_id, price FROM menu_items WHERE menu_item_id = ? AND is_available = TRUE",
+        [item.menu_item_id],
+      );
+
+      if (menuItems.length === 0) {
+        throw new Error(`Menu item ${item.menu_item_id} is not available.`);
+      }
+
+      const unitPrice = Number(menuItems[0].price);
+
+      totalAmount += unitPrice * quantity;
+
+      orderItems.push({
+        menu_item_id: item.menu_item_id,
+        quantity,
+        unit_price: unitPrice,
+      });
+    }
+
+    // Insert the main order.
+    const [orderResult] = await connection.execute(
+      `INSERT INTO orders
+       (user_id, order_type, delivery_address, total_amount)
+       VALUES (?, ?, ?, ?)`,
+      [
+        user_id,
+        order_type,
+        order_type === "delivery" ? delivery_address : null,
+        totalAmount,
+      ],
+    );
+
+    const orderId = orderResult.insertId;
+
+    // Insert each item belonging to the order.
+    for (const item of orderItems) {
+      await connection.execute(
+        `INSERT INTO order_items
+         (order_id, menu_item_id, quantity, unit_price)
+         VALUES (?, ?, ?, ?)`,
+        [orderId, item.menu_item_id, item.quantity, item.unit_price],
+      );
+    }
+
+    await connection.commit();
+
+    res.status(201).json({
+      message: "Order placed successfully.",
+      orderId,
+      totalAmount,
+    });
+  } catch (error) {
+    if (connection) {
+      await connection.rollback();
+    }
+
+    console.error("Create order error:", error);
+
+    res.status(400).json({
+      message: error.message || "Could not place order.",
+    });
+  } finally {
+    if (connection) {
+      connection.release();
+    }
+  }
+});
+
+// GET: Retrieve orders.
+// Supply ?user_id=5 to retrieve that customer's orders.
+// Without a user_id, all orders are returned.
+app.get("/api/orders", async (req, res) => {
+  try {
+    let sql = "SELECT * FROM orders ORDER BY created_at DESC";
+    let params = [];
+
+    if (req.query.user_id) {
+      sql = "SELECT * FROM orders WHERE user_id = ? ORDER BY created_at DESC";
+      params = [req.query.user_id];
+    }
+
+    const [orders] = await pool.execute(sql, params);
+
+    for (const order of orders) {
+      const [items] = await pool.execute(
+        `SELECT oi.*, mi.name
+         FROM order_items oi
+         JOIN menu_items mi ON oi.menu_item_id = mi.menu_item_id
+         WHERE oi.order_id = ?`,
+        [order.order_id],
+      );
+
+      order.items = items;
+      order.total_amount = Number(order.total_amount);
+    }
+
+    res.json(orders);
+  } catch (error) {
+    console.error("Get orders error:", error);
+
+    res.status(500).json({
+      message: "Could not retrieve orders.",
+    });
+  }
+});
+
+// GET: Retrieve one order.
+app.get("/api/orders/:id", async (req, res) => {
+  try {
+    const [orders] = await pool.execute(
+      "SELECT * FROM orders WHERE order_id = ?",
+      [req.params.id],
+    );
+
+    if (orders.length === 0) {
+      return res.status(404).json({
+        message: "Order not found.",
+      });
+    }
+
+    const order = orders[0];
+
+    const [items] = await pool.execute(
+      `SELECT oi.*, mi.name
+       FROM order_items oi
+       JOIN menu_items mi ON oi.menu_item_id = mi.menu_item_id
+       WHERE oi.order_id = ?`,
+      [req.params.id],
+    );
+
+    order.items = items;
+    order.total_amount = Number(order.total_amount);
+
+    res.json(order);
+  } catch (error) {
+    console.error("Get order error:", error);
+
+    res.status(500).json({
+      message: "Could not retrieve order.",
+    });
+  }
+});
+
+// PUT: Update an order's status.
+app.put("/api/orders/:id", async (req, res) => {
+  try {
+    const { status } = req.body;
+
+    const allowedStatuses = [
+      "pending",
+      "confirmed",
+      "preparing",
+      "ready",
+      "delivered",
+      "cancelled",
+    ];
+
+    if (!allowedStatuses.includes(status)) {
+      return res.status(400).json({
+        message: "Invalid order status.",
+      });
+    }
+
+    const [result] = await pool.execute(
+      "UPDATE orders SET status = ? WHERE order_id = ?",
+      [status, req.params.id],
+    );
+
+    if (result.affectedRows === 0) {
+      const [existing] = await pool.execute(
+        "SELECT order_id FROM orders WHERE order_id = ?",
+        [req.params.id],
+      );
+
+      if (existing.length === 0) {
+        return res.status(404).json({
+          message: "Order not found.",
+        });
+      }
+    }
+
+    res.json({
+      message: "Order status updated successfully.",
+    });
+  } catch (error) {
+    console.error("Update order error:", error);
+
+    res.status(500).json({
+      message: "Could not update order.",
+    });
+  }
+});
+
+// DELETE: Delete an order.
+app.delete("/api/orders/:id", async (req, res) => {
+  try {
+    const [result] = await pool.execute(
+      "DELETE FROM orders WHERE order_id = ?",
+      [req.params.id],
+    );
+
+    if (result.affectedRows === 0) {
+      return res.status(404).json({
+        message: "Order not found.",
+      });
+    }
+
+    res.json({
+      message: "Order deleted successfully.",
+    });
+  } catch (error) {
+    console.error("Delete order error:", error);
+
+    res.status(500).json({
+      message: "Could not delete order.",
+    });
+  }
+});
+
+// --------------------------------------------------
+// RESERVATION ROUTES
+// --------------------------------------------------
+
+// POST: Create a reservation.
+// Customers can submit a reservation without signing in.
+app.post("/api/reservations", async (req, res) => {
+  try {
+    const {
+      user_id,
+      customer_name,
+      email,
+      phone,
+      reservation_date,
+      reservation_time,
+      number_of_guests,
+      occasion,
+      special_request,
+    } = req.body;
+
+    if (
+      !customer_name ||
+      !email ||
+      !phone ||
+      !reservation_date ||
+      !reservation_time ||
+      !number_of_guests
+    ) {
+      return res.status(400).json({
+        message: "Please complete all required reservation fields.",
+      });
+    }
+
+    const guests = Number(number_of_guests);
+
+    if (!Number.isInteger(guests) || guests < 1 || guests > 50) {
+      return res.status(400).json({
+        message: "Number of guests must be between 1 and 50.",
+      });
+    }
+
+    const allowedOccasions = ["dining", "birthday", "corporate", "other"];
+
+    const selectedOccasion = occasion || "dining";
+
+    if (!allowedOccasions.includes(selectedOccasion)) {
+      return res.status(400).json({
+        message: "Invalid reservation occasion.",
+      });
+    }
+
+    const [result] = await pool.execute(
+      `INSERT INTO reservations
+       (user_id, customer_name, email, phone, reservation_date,
+        reservation_time, number_of_guests, occasion, special_request)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      [
+        user_id || null,
+        customer_name,
+        email,
+        phone,
+        reservation_date,
+        reservation_time,
+        guests,
+        selectedOccasion,
+        special_request || null,
+      ],
+    );
+
+    res.status(201).json({
+      message: "Reservation request submitted successfully.",
+      reservationId: result.insertId,
+    });
+  } catch (error) {
+    console.error("Create reservation error:", error);
+
+    res.status(500).json({
+      message: "Could not submit reservation.",
+    });
+  }
+});
+
+// GET: Retrieve all reservations.
+app.get("/api/reservations", async (req, res) => {
+  try {
+    const [reservations] = await pool.execute(
+      "SELECT * FROM reservations ORDER BY reservation_date, reservation_time",
+    );
+
+    res.json(reservations);
+  } catch (error) {
+    console.error("Get reservations error:", error);
+
+    res.status(500).json({
+      message: "Could not retrieve reservations.",
+    });
+  }
+});
+
+// PUT: Update a reservation.
+app.put("/api/reservations/:id", async (req, res) => {
+  try {
+    const {
+      customer_name,
+      email,
+      phone,
+      reservation_date,
+      reservation_time,
+      number_of_guests,
+      occasion,
+      special_request,
+      status,
+    } = req.body;
+
+    const allowedStatuses = ["pending", "confirmed", "cancelled"];
+
+    if (
+      !customer_name ||
+      !email ||
+      !phone ||
+      !reservation_date ||
+      !reservation_time ||
+      !number_of_guests ||
+      !allowedStatuses.includes(status)
+    ) {
+      return res.status(400).json({
+        message: "Please provide valid reservation information.",
+      });
+    }
+
+    const [result] = await pool.execute(
+      `UPDATE reservations
+       SET customer_name = ?, email = ?, phone = ?,
+           reservation_date = ?, reservation_time = ?,
+           number_of_guests = ?, occasion = ?,
+           special_request = ?, status = ?
+       WHERE reservation_id = ?`,
+      [
+        customer_name,
+        email,
+        phone,
+        reservation_date,
+        reservation_time,
+        number_of_guests,
+        occasion || "dining",
+        special_request || null,
+        status,
+        req.params.id,
+      ],
+    );
+
+    if (result.affectedRows === 0) {
+      const [existing] = await pool.execute(
+        "SELECT reservation_id FROM reservations WHERE reservation_id = ?",
+        [req.params.id],
+      );
+
+      if (existing.length === 0) {
+        return res.status(404).json({
+          message: "Reservation not found.",
+        });
+      }
+    }
+
+    res.json({
+      message: "Reservation updated successfully.",
+    });
+  } catch (error) {
+    console.error("Update reservation error:", error);
+
+    res.status(500).json({
+      message: "Could not update reservation.",
+    });
+  }
+});
+
+// DELETE: Delete a reservation.
+app.delete("/api/reservations/:id", async (req, res) => {
+  try {
+    const [result] = await pool.execute(
+      "DELETE FROM reservations WHERE reservation_id = ?",
+      [req.params.id],
+    );
+
+    if (result.affectedRows === 0) {
+      return res.status(404).json({
+        message: "Reservation not found.",
+      });
+    }
+
+    res.json({
+      message: "Reservation deleted successfully.",
+    });
+  } catch (error) {
+    console.error("Delete reservation error:", error);
+
+    res.status(500).json({
+      message: "Could not delete reservation.",
+    });
+  }
+});
+
+// --------------------------------------------------
+// START THE SERVER
+// --------------------------------------------------
+
+app.listen(PORT, () => {
+  console.log(`Okebo Restaurant API is running on port ${PORT}`);
+});

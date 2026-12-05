@@ -1,0 +1,86 @@
+/* ReservationForm.css */
+
+/* Every label and field is stacked in one column */
+.reservation-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.reservation-form label {
+  font-weight: 500;
+  margin-top: 0.8rem;
+}
+
+/* Shared look for the text boxes and the text area */
+.reservation-form input,
+.reservation-form select,
+.reservation-form textarea {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  font-family: var(
+    --font-body
+  ); /* form fields don't inherit the page font by default */
+  font-size: 1rem;
+  color: var(--color-text);
+  background-color: #fffdf9;
+  border: 1px solid rgba(43, 27, 18, 0.2);
+  border-radius: 6px;
+}
+
+/* When the visitor clicks into a field, it gets a terracotta border and a soft glow */
+.reservation-form input:focus,
+.reservation-form select:focus,
+.reservation-form textarea:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(156, 61, 27, 0.15);
+}
+
+.reservation-form textarea {
+  resize: vertical; /* the visitor can only stretch it up and down */
+}
+
+/* Date, time and guests: columns that are at least 140px wide, and wrap when there's no room */
+.reservation-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 1rem;
+}
+.reservation-row > div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+/* The button is a real <button>, which needs its font set by hand */
+.reservation-form .btn {
+  align-self: flex-start; /* keeps the button its natural width */
+  margin-top: 1.5rem;
+  font-family: inherit;
+  font-size: 1rem;
+}
+
+.reservation-note {
+  font-size: 0.9rem;
+  opacity: 0.7;
+}
+/* The confirmation that replaces the form after a request is sent */
+.reservation-confirmation {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 2rem;
+  background-color: rgba(47, 93, 58, 0.08); /* light green tint */
+  border: 1px solid var(--color-tertiary);
+  border-radius: 8px;
+}
+.reservation-confirmation-title {
+  font-size: 1.8rem;
+  color: var(--color-tertiary);
+}
+.reservation-confirmation .btn {
+  font-family: inherit;
+  font-size: 1rem;
+}

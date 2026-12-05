@@ -1,0 +1,75 @@
+/* Logo.css */
+
+/* Default layout: mark stacked above the text */
+.logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+/* Inline layout: mark on the left, text on the right */
+.logo-inline {
+  flex-direction: row;
+  gap: 0.6rem;
+}
+
+.logo-mark {
+  width: 3rem;
+  height: 3rem;
+}
+
+.logo-text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.logo-inline .logo-text {
+  align-items: flex-start;
+}
+
+.logo-name {
+  font-family: var(--font-heading);
+  font-size: 1.8rem;
+  line-height: 1;
+}
+
+.logo-sub {
+  font-size: 0.65rem;
+  letter-spacing: 0.3em; /* wide spacing, like the Italian logo */
+  text-transform: uppercase;
+}
+
+/* Colors for dark backgrounds */
+.logo-dark .logo-ring {
+  stroke: var(--color-secondary);
+}
+.logo-dark .logo-dot {
+  fill: var(--color-primary);
+}
+.logo-dark .logo-leaf {
+  fill: var(--color-cream);
+}
+.logo-dark .logo-name {
+  color: var(--color-cream);
+}
+.logo-dark .logo-sub {
+  color: var(--color-secondary);
+}
+
+/* Colors for light (cream) backgrounds */
+.logo-light .logo-ring {
+  stroke: var(--color-primary);
+}
+.logo-light .logo-dot {
+  fill: var(--color-secondary);
+}
+.logo-light .logo-leaf {
+  fill: var(--color-tertiary);
+}
+.logo-light .logo-name {
+  color: var(--color-dark);
+}
+.logo-light .logo-sub {
+  color: var(--color-primary);
+}
