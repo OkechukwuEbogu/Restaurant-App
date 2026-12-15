@@ -5,14 +5,50 @@ import express from "express";
 import cors from "cors";
 import bcrypt from "bcryptjs";
 import pool from "./config/db.js";
+import session from "express-session";
+import MySQLStoreFactory from "express-mysql-session";
 
 const app = express();
 const PORT = process.env.PORT || 5000;
 
 // Middleware
 app.use(express.json());
-app.use(cors());
 
+app.use(
+  cors({
+    origin: "http://localhost:5173",
+    credentials: true,
+  }),
+);
+//  The session store: where session data is saved, in MySQL.
+//    The values come from .env, so no password is written in the code.
+const MySQLStore = MySQLStoreFactory(session);
+
+const sessionStore = new MySQLStore({
+  host: process.env.DB_HOST,
+  port: Number(process.env.DB_PORT),
+  user: process.env.DB_USER,
+  password: process.env.DB_PASSWORD,
+  database: process.env.DB_NAME,
+  createDatabaseTable: true, // creates the "sessions" table if it doesn't exist
+});
+
+// 4. The session middleware, using that store
+app.use(
+  session({
+    key: "okebo_sid", // the cookie's name (logout must use the same name)
+    secret: process.env.SESSION_SECRET, // signs the cookie
+    store: sessionStore,
+    resave: false,
+    saveUninitialized: false,
+    cookie: {
+      httpOnly: true, // browser JavaScript can't read the cookie
+      secure: false, // false because we use http://localhost; use true with HTTPS in production
+      sameSite: "lax",
+      maxAge: 1000 * 60 * 60, // one hour
+    },
+  }),
+);
 // --------------------------------------------------
 // HELPER FUNCTIONS
 // --------------------------------------------------

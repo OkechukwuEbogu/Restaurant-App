@@ -9,6 +9,9 @@ import Cart from "./pages/Cart/Cart";
 import Checkout from "./pages/Checkout/Checkout";
 import OrderConfirmation from "./pages/OrderConfirmation/OrderConfirmation";
 import Reservations from "./pages/Reservations/Reservations";
+import Login from "./pages/Auth/Login";
+import Signup from "./pages/Auth/Signup";
+import Account from "./pages/Account/Account";
 
 function App() {
   return (
@@ -19,6 +22,9 @@ function App() {
       {/* Only this middle part changes with the URL.
           The Navbar and Footer sit outside of it, so they appear on every page. */}
       <Routes>
+        <Route path="/login" element={<Login />} />
+        <Route path="/signup" element={<Signup />} />
+        <Route path="/account" element={<Account />} />
         <Route path="/" element={<Home />} />
         <Route path="/menu" element={<Menu />} />
         <Route path="/cart" element={<Cart />} />

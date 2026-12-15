@@ -9,17 +9,20 @@ import { OrdersProvider } from "./context/OrdersContext";
 
 import App from "./App.jsx";
 import { ReservationsProvider } from "./context/ReservationsContext";
+import { AuthProvider } from "./context/AuthContext";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
     <BrowserRouter>
-      <CartProvider>
-        <OrdersProvider>
-          <ReservationsProvider>
-            <App />
-          </ReservationsProvider>
-        </OrdersProvider>
-      </CartProvider>
+      <AuthProvider>
+        <CartProvider>
+          <OrdersProvider>
+            <ReservationsProvider>
+              <App />
+            </ReservationsProvider>
+          </OrdersProvider>
+        </CartProvider>
+      </AuthProvider>
     </BrowserRouter>
   </StrictMode>,
 );

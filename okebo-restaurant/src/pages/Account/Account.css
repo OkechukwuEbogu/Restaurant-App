@@ -1,0 +1,110 @@
+/* Account.css */
+
+.account-page {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 4rem 2rem;
+  min-height: 50vh;
+}
+
+/* Greeting on the left, sign out button on the right */
+.account-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid rgba(43, 27, 18, 0.15);
+}
+.account-greeting {
+  font-size: clamp(1.5rem, 4vw, 2.2rem);
+  overflow-wrap: anywhere; /* a long email wraps instead of overflowing */
+}
+.account-role {
+  opacity: 0.7;
+}
+.account-header .btn {
+  font-family: inherit;
+  font-size: 1rem;
+}
+
+/* One block for orders, one for reservations */
+.account-section {
+  margin-top: 3rem;
+}
+.account-section-title {
+  font-size: 1.8rem;
+  color: var(--color-primary);
+  padding-bottom: 0.5rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 2px solid var(--color-primary);
+}
+
+.account-empty a {
+  color: var(--color-primary);
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.account-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* Each order or reservation is a small card */
+.account-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 1.25rem 1.5rem;
+  background-color: #fffdf9;
+  border: 1px solid rgba(43, 27, 18, 0.12);
+  border-radius: 8px;
+}
+.account-item-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.account-item-title {
+  font-family: var(--font-heading);
+  font-size: 1.3rem;
+  color: var(--color-primary);
+}
+a.account-item-title:hover {
+  text-decoration: underline;
+}
+.account-item-meta {
+  font-size: 0.9rem;
+  opacity: 0.7;
+}
+.account-item-total {
+  font-weight: 600;
+}
+
+/* The small status pills */
+.account-badge {
+  padding: 0.25rem 0.8rem;
+  font-size: 0.85rem;
+  border-radius: 999px;
+}
+.account-badge-approved {
+  /* green: confirmed orders and reservations */
+  color: var(--color-cream);
+  background-color: var(--color-tertiary);
+}
+.account-badge-pending {
+  /* gold: waiting for the restaurant */
+  color: var(--color-dark);
+  background-color: var(--color-secondary);
+}
+.account-badge-cancelled {
+  /* light terracotta: cancelled */
+  color: var(--color-primary);
+  background-color: rgba(156, 61, 27, 0.12);
+}
