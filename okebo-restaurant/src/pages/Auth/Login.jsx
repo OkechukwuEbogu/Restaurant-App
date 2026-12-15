@@ -8,35 +8,31 @@ function Login() {
   const { currentUser, signin } = useAuth();
 
   const [form, setForm] = useState({ email: "", password: "" });
-  const [error, setError] = useState(""); // the message shown when sign in fails
-  const [loading, setLoading] = useState(false); // true while we wait for the server
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
 
   const handleChange = (event) => {
     const { name, value } = event.target;
     setForm({ ...form, [name]: value });
   };
 
-  // "async" lets us use "await" inside to wait for the server's answer
   const handleSubmit = async (event) => {
     event.preventDefault();
     setError("");
     setLoading(true);
 
-    // Wait for the backend to answer
     const result = await signin(form.email, form.password);
 
     setLoading(false);
+
     if (!result.success) {
       setError(result.message);
     }
-    // On success there's nothing else to do here: currentUser changes, the page
-    // re-renders, and the <Navigate> below sends the visitor away from this page.
   };
 
-  // A visitor who is already signed in doesn't need this page.
-  // (Later, admins will be sent to the admin dashboard instead.)
+  // Redirect signed-in users to Home.
   if (currentUser) {
-    return <Navigate to="/account" replace />;
+    return <Navigate to="/" replace />;
   }
 
   return (
@@ -77,14 +73,12 @@ function Login() {
               onChange={handleChange}
             />
 
-            {/* role="alert" makes screen readers announce the message when it appears */}
             {error && (
               <p className="auth-error" role="alert">
                 {error}
               </p>
             )}
 
-            {/* The button is disabled while waiting, so it can't be clicked twice */}
             <button
               type="submit"
               className="btn btn-primary"

@@ -21,30 +21,30 @@ function Signup() {
     setError("");
     setLoading(true);
 
-    // Step 1: create the account
+    // Step 1: Create the customer account.
     const signupResult = await signup(form.email, form.password);
 
     if (!signupResult.success) {
       setLoading(false);
       setError(signupResult.message);
-      return; // stop here, nothing more to do
+      return;
     }
 
-    // Step 2: the account exists, so sign in with the same details.
-    // (The backend's signup doesn't sign anyone in by itself.)
+    // Step 2: Automatically sign in the newly created customer.
     const signinResult = await signin(form.email, form.password);
 
     setLoading(false);
+
     if (!signinResult.success) {
       setError(
-        "Your account was created, but signing in failed. Please try signing in.",
+        "Your account was created, but signing in failed. Please sign in.",
       );
     }
-    // On success, currentUser changes and the <Navigate> below redirects.
   };
 
+  // Redirect signed-in users to Home.
   if (currentUser) {
-    return <Navigate to="/account" replace />;
+    return <Navigate to="/" replace />;
   }
 
   return (
@@ -75,7 +75,6 @@ function Signup() {
             />
 
             <label htmlFor="password">Password</label>
-            {/* minLength is 8 because the backend requires at least 8 characters */}
             <input
               id="password"
               name="password"
@@ -86,6 +85,7 @@ function Signup() {
               value={form.password}
               onChange={handleChange}
             />
+
             <p className="auth-hint">At least 8 characters.</p>
 
             {error && (

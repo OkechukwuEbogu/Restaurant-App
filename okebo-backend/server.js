@@ -155,7 +155,7 @@ app.post("/api/signin", async (req, res) => {
       });
     }
 
-    // Find the user using their email.
+    // Find the customer or admin using their email.
     const [users] = await pool.execute("SELECT * FROM users WHERE email = ?", [
       email,
     ]);
@@ -168,7 +168,7 @@ app.post("/api/signin", async (req, res) => {
 
     const user = users[0];
 
-    // Compare the submitted password with the stored password hash.
+    // Compare the submitted password with the stored hash.
     const passwordMatches = await bcrypt.compare(password, user.password_hash);
 
     if (!passwordMatches) {
@@ -177,12 +177,32 @@ app.post("/api/signin", async (req, res) => {
       });
     }
 
-    // Return basic user information after successful signin.
-    res.json({
-      message: "Signin successful.",
+    // Create a fresh session after successful authentication.
+    await new Promise((resolve, reject) => {
+      req.session.regenerate((error) => {
+        if (error) reject(error);
+        else resolve();
+      });
+    });
+
+    // Store the authenticated user's information in the session.
+    req.session.user = {
       userId: user.user_id,
       email: user.email,
       role: user.role,
+    };
+
+    // Save the session in MySQL before responding.
+    await new Promise((resolve, reject) => {
+      req.session.save((error) => {
+        if (error) reject(error);
+        else resolve();
+      });
+    });
+
+    res.json({
+      message: "Signin successful.",
+      user: req.session.user,
     });
   } catch (error) {
     console.error("Signin error:", error);
@@ -191,6 +211,19 @@ app.post("/api/signin", async (req, res) => {
       message: "An error occurred during signin.",
     });
   }
+});
+
+// Ends the session: deletes it from MySQL and clears the browser's cookie
+app.post("/api/logout", (req, res) => {
+  req.session.destroy((error) => {
+    if (error) {
+      return res.status(500).json({ message: "Logout failed." });
+    }
+
+    // This name must match the "key" in your session options (okebo_sid)
+    res.clearCookie("okebo_sid");
+    res.json({ message: "Logout successful." });
+  });
 });
 
 // --------------------------------------------------
