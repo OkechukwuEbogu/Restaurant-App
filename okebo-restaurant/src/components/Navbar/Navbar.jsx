@@ -4,13 +4,18 @@ import { Link } from "react-router-dom";
 import { LuShoppingBag } from "react-icons/lu";
 import { useCart } from "../../context/CartContext";
 import { useAuth } from "../../context/AuthContext";
+import { useTranslation } from "react-i18next";
 
 function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [languageOpen, setLanguageOpen] = useState(false);
 
   const { cartCount } = useCart();
   const { currentUser, loading, signout } = useAuth();
+
+  // Access the translation function and current language
+  const { t, i18n } = useTranslation();
 
   // Get the first letter of the user's email.
   const userInitial = currentUser?.email?.charAt(0).toUpperCase();
@@ -25,6 +30,12 @@ function Navbar() {
 
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+
+  // Change the website language and close the dropdown
+  const handleLanguageChange = (language) => {
+    i18n.changeLanguage(language);
+    setLanguageOpen(false);
+  };
 
   // Sign out the current user.
   const handleSignout = async () => {
@@ -42,17 +53,17 @@ function Navbar() {
         className={menuOpen ? "navbar-links open" : "navbar-links"}
         onClick={() => setMenuOpen(false)}
       >
-        <Link to="/">Home</Link>
-        <Link to="/menu">Menu</Link>
-        <Link to="/#story">Our Story</Link>
-        <Link to="/#gallery">Gallery</Link>
-        <a href="#visit">Visit</a>
+        <Link to="/">{t("navbar.home")}</Link>
+        <Link to="/menu">{t("navbar.menu")}</Link>
+        <Link to="/#story">{t("navbar.story")}</Link>
+        <Link to="/#gallery">{t("navbar.gallery")}</Link>
+        <a href="#visit">{t("navbar.visit")}</a>
 
         {/* Authentication links for visitors. */}
         {!loading && !currentUser && (
           <>
-            <Link to="/login">Sign in</Link>
-            <Link to="/signup">Sign up</Link>
+            <Link to="/login">{t("navbar.login")}</Link>
+            <Link to="/signup">{t("navbar.signup")}</Link>
           </>
         )}
 
@@ -60,7 +71,7 @@ function Navbar() {
         {!loading && currentUser && (
           <>
             {currentUser.role === "admin" && (
-              <Link to="/admin">Admin Dashboard</Link>
+              <Link to="/admin">{t("navbar.admin")}</Link>
             )}
 
             <div className="navbar-user">
@@ -71,7 +82,7 @@ function Navbar() {
             </div>
 
             <button className="navbar-signout" onClick={handleSignout}>
-              Sign out
+              {t("navbar.logout")}
             </button>
           </>
         )}
@@ -80,16 +91,66 @@ function Navbar() {
           to="/reservations"
           className="btn btn-light navbar-reserve-mobile"
         >
-          Reserve a Table
+          {t("navbar.reservations")}
         </Link>
       </nav>
 
       <div className="navbar-actions">
+        {/* Custom language dropdown */}
+        <div className="language-dropdown">
+          <button
+            type="button"
+            className="language-toggle"
+            onClick={() => setLanguageOpen(!languageOpen)}
+            aria-expanded={languageOpen}
+            aria-label="Select language"
+          >
+            {(i18n.resolvedLanguage || "en").toUpperCase()}
+            <span className="language-arrow">{languageOpen ? "▲" : "▼"}</span>
+          </button>
+
+          {languageOpen && (
+            <div className="language-options">
+              <button
+                type="button"
+                className={i18n.resolvedLanguage === "en" ? "active" : ""}
+                onClick={() => handleLanguageChange("en")}
+              >
+                English (EN)
+              </button>
+
+              <button
+                type="button"
+                className={i18n.resolvedLanguage === "fr" ? "active" : ""}
+                onClick={() => handleLanguageChange("fr")}
+              >
+                Français (FR)
+              </button>
+
+              <button
+                type="button"
+                className={i18n.resolvedLanguage === "es" ? "active" : ""}
+                onClick={() => handleLanguageChange("es")}
+              >
+                Español (ES)
+              </button>
+
+              <button
+                type="button"
+                className={i18n.resolvedLanguage === "ar" ? "active" : ""}
+                onClick={() => handleLanguageChange("ar")}
+              >
+                العربية (AR)
+              </button>
+            </div>
+          )}
+        </div>
+
         <Link
           to="/reservations"
           className="btn btn-light navbar-reserve-desktop"
         >
-          Reserve a Table
+          {t("navbar.reservations")}
         </Link>
 
         <Link to="/cart" className="navbar-cart" aria-label="Open your cart">
