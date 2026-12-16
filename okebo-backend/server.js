@@ -545,6 +545,14 @@ app.post("/api/orders", async (req, res) => {
     );
 
     const orderId = orderResult.insertId;
+    // Remember guest orders in the current browser session.
+    if (!userId) {
+      if (!req.session.guestOrderIds) {
+        req.session.guestOrderIds = [];
+      }
+
+      req.session.guestOrderIds.push(orderId);
+    }
 
     // Save each dish belonging to this order.
     for (const item of orderItems) {
@@ -581,40 +589,64 @@ app.post("/api/orders", async (req, res) => {
   }
 });
 
-// GET: Retrieve orders.
-// Supply ?user_id=5 to retrieve that customer's orders.
-// Without a user_id, all orders are returned.
-app.get("/api/orders", async (req, res) => {
+app.get("/api/orders/:id", async (req, res) => {
   try {
-    let sql = "SELECT * FROM orders ORDER BY created_at DESC";
-    let params = [];
+    // Find the requested order.
+    const [orders] = await pool.execute(
+      "SELECT * FROM orders WHERE order_id = ?",
+      [req.params.id],
+    );
 
-    if (req.query.user_id) {
-      sql = "SELECT * FROM orders WHERE user_id = ? ORDER BY created_at DESC";
-      params = [req.query.user_id];
+    if (orders.length === 0) {
+      return res.status(404).json({
+        message: "Order not found.",
+      });
     }
 
-    const [orders] = await pool.execute(sql, params);
+    const order = orders[0];
 
-    for (const order of orders) {
-      const [items] = await pool.execute(
-        `SELECT oi.*, mi.name
-         FROM order_items oi
-         JOIN menu_items mi ON oi.menu_item_id = mi.menu_item_id
-         WHERE oi.order_id = ?`,
-        [order.order_id],
-      );
+    // Check who is requesting the order.
+    const userId = req.session?.user?.userId;
+    const isAdmin = req.session?.user?.role === "admin";
 
-      order.items = items;
-      order.total_amount = Number(order.total_amount);
+    // Check whether this guest placed the order in this session.
+    const guestOrderIds = req.session?.guestOrderIds || [];
+
+    const isOwner = userId && Number(order.user_id) === Number(userId);
+
+    const isGuestOwner =
+      order.user_id === null && guestOrderIds.includes(Number(order.order_id));
+
+    // Only the owner, guest who placed the order, or an admin can access it.
+    if (!isAdmin && !isOwner && !isGuestOwner) {
+      return res.status(403).json({
+        message: "You are not authorized to view this order.",
+      });
     }
 
-    res.json(orders);
+    // Retrieve the dishes belonging to this order.
+    const [items] = await pool.execute(
+      `SELECT oi.*, mi.name
+       FROM order_items oi
+       JOIN menu_items mi ON oi.menu_item_id = mi.menu_item_id
+       WHERE oi.order_id = ?`,
+      [req.params.id],
+    );
+
+    // Convert database numeric values into JavaScript numbers.
+    order.total_amount = Number(order.total_amount);
+
+    order.items = items.map((item) => ({
+      ...item,
+      unit_price: Number(item.unit_price),
+    }));
+
+    res.json(order);
   } catch (error) {
-    console.error("Get orders error:", error);
+    console.error("Get order error:", error);
 
     res.status(500).json({
-      message: "Could not retrieve orders.",
+      message: "Could not retrieve order.",
     });
   }
 });

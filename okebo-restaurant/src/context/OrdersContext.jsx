@@ -1,48 +1,67 @@
-// OrdersContext.jsx - keeps every placed order, shared with any component that needs it
-import { createContext, useContext, useState, useEffect } from "react";
+// OrdersContext.jsx - handles placing and retrieving orders from the backend
+import { createContext, useContext } from "react";
+import API_URL from "../services/api";
 
 const OrdersContext = createContext();
 
 export function OrdersProvider({ children }) {
-  // Load the saved orders when the site starts (same pattern as the cart)
-  const [orders, setOrders] = useState(() => {
-    try {
-      const saved = localStorage.getItem("okebo-orders");
-      return saved ? JSON.parse(saved) : [];
-    } catch {
-      return [];
+  // Send the order to the backend
+  const placeOrder = async (orderDetails) => {
+    const response = await fetch(`${API_URL}/orders`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      credentials: "include",
+      body: JSON.stringify({
+        customer_name: orderDetails.name,
+        customer_email: orderDetails.email,
+        customer_phone: orderDetails.phone,
+        order_type: orderDetails.orderType,
+        delivery_address:
+          orderDetails.orderType === "delivery"
+            ? `${orderDetails.address}, ${orderDetails.city}`
+            : null,
+        order_notes: orderDetails.notes,
+        items: orderDetails.items.map((item) => ({
+          menu_item_id: item.id,
+          quantity: item.quantity,
+        })),
+      }),
+    });
+
+    const data = await response.json();
+
+    // Show the backend error if the order could not be placed
+    if (!response.ok) {
+      throw new Error(data.message || "Could not place order.");
     }
-  });
 
-  // Save the orders every time they change
-  useEffect(() => {
-    localStorage.setItem("okebo-orders", JSON.stringify(orders));
-  }, [orders]);
-
-  // Creates an order from the details we receive, saves it, and returns its id
-  const placeOrder = (orderDetails) => {
-    const newOrder = {
-      ...orderDetails,
-      // A simple order number from the clock (the backend will create real ones later)
-      id: "OKB-" + Date.now().toString().slice(-6),
-      createdAt: new Date().toISOString(), // the date and time, as text
-      status: "received", // every order starts as "received"
-    };
-    setOrders([...orders, newOrder]);
-    return newOrder.id;
+    return data;
   };
 
-  // Finds one order by its id (gives back undefined if there isn't one)
-  const getOrder = (id) => orders.find((order) => order.id === id);
+  // Retrieve a particular order from the backend
+  const getOrder = async (orderId) => {
+    const response = await fetch(`${API_URL}/orders/${orderId}`, {
+      credentials: "include",
+    });
 
-  const value = { orders, placeOrder, getOrder };
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.message || "Could not retrieve order.");
+    }
+
+    return data;
+  };
+
+  const value = { placeOrder, getOrder };
 
   return (
     <OrdersContext.Provider value={value}>{children}</OrdersContext.Provider>
   );
 }
 
-// eslint-disable-next-line react-refresh/only-export-components
 export function useOrders() {
   return useContext(OrdersContext);
 }

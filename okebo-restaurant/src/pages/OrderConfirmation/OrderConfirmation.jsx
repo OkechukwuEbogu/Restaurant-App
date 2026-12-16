@@ -1,24 +1,48 @@
-// OrderConfirmation.jsx - shown after placing an order, and whenever its address is opened
+// OrderConfirmation.jsx - displays an order retrieved from the backend
+import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { useOrders } from "../../context/OrdersContext";
 import "./OrderConfirmation.css";
 
-// The text shown for each status (in the next step we'll add a full progress tracker)
+// The text shown for each order status
 const statusLabels = {
-  received: "Order received",
+  pending: "Order received",
+  confirmed: "Order confirmed",
   preparing: "Being prepared",
   ready: "Ready",
   delivered: "Completed",
+  cancelled: "Cancelled",
 };
 
 function OrderConfirmation() {
-  // useParams reads the changing part of the address.
-  // For "/order/OKB-482913" the route is "/order/:orderId", so orderId is "OKB-482913".
   const { orderId } = useParams();
   const { getOrder } = useOrders();
 
-  // Look the order up (this is undefined if no order has that id)
-  const order = getOrder(orderId);
+  // Store the order retrieved from the backend
+  const [order, setOrder] = useState(null);
+
+  // Track loading and errors
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  // Retrieve the order whenever the order ID changes
+  useEffect(() => {
+    const fetchOrder = async () => {
+      try {
+        setLoading(true);
+        setError("");
+
+        const data = await getOrder(orderId);
+        setOrder(data);
+      } catch (error) {
+        setError(error.message || "Could not retrieve your order.");
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchOrder();
+  }, [orderId, getOrder]);
 
   return (
     <main>
@@ -27,17 +51,26 @@ function OrderConfirmation() {
           <p className="eyebrow eyebrow-wave">Okẹ́bo Restaurant</p>
           <h1 className="section-title">
             <span className="accent">
-              {order ? "Order confirmed" : "Order not found"}
+              {loading
+                ? "Loading order..."
+                : order
+                  ? "Order confirmed"
+                  : "Order unavailable"}
             </span>
           </h1>
         </div>
       </section>
 
       <section className="order-page">
-        {!order ? (
-          // No order with this id
+        {/* Loading message */}
+        {loading ? (
           <div className="order-missing">
-            <p>We couldn't find that order on this device.</p>
+            <p>Retrieving your order...</p>
+          </div>
+        ) : !order ? (
+          // Show an error if the order cannot be retrieved
+          <div className="order-missing">
+            <p>{error || "We couldn't find that order."}</p>
             <Link to="/menu" className="btn btn-primary">
               Back to the Menu
             </Link>
@@ -45,63 +78,72 @@ function OrderConfirmation() {
         ) : (
           <div className="order-card">
             <h2 className="order-thanks">
-              {/* split(' ')[0] takes the first word of the name */}
               Thank you,{" "}
-              <span className="accent">{order.name.split(" ")[0]}.</span>
+              <span className="accent">
+                {order.customer_name.split(" ")[0]}.
+              </span>
             </h2>
 
             <div className="order-card-header">
               <div>
                 <p className="order-label">Order number</p>
-                <p className="order-number">{order.id}</p>
+                <p className="order-number">{order.order_id}</p>
               </div>
-              <span className="order-status">{statusLabels[order.status]}</span>
+
+              <span className="order-status">
+                {statusLabels[order.status] || order.status}
+              </span>
             </div>
 
-            <p>Placed on {new Date(order.createdAt).toLocaleString()}</p>
+            <p>Placed on {new Date(order.created_at).toLocaleString()}</p>
 
             {/* Delivery or pickup details */}
             <div>
               <h3 className="order-section-title">
-                {order.orderType === "delivery" ? "Delivery to" : "Pickup"}
+                {order.order_type === "delivery" ? "Delivery to" : "Pickup"}
               </h3>
-              {order.orderType === "delivery" ? (
-                <p>
-                  {order.address}, {order.city}
-                </p>
+
+              {order.order_type === "delivery" ? (
+                <p>{order.delivery_address}</p>
               ) : (
                 <p>123 Example Street, Your City</p>
               )}
+
               <p>
-                {order.phone} · {order.email}
+                {order.customer_phone} · {order.customer_email}
               </p>
             </div>
 
             {/* The dishes */}
             <div>
               <h3 className="order-section-title">Your order</h3>
+
               <ul className="order-items">
                 {order.items.map((item) => (
-                  <li className="order-item" key={item.id}>
+                  <li className="order-item" key={item.order_item_id}>
                     <span>
                       {item.quantity} × {item.name}
                     </span>
-                    <span>${(item.price * item.quantity).toFixed(2)}</span>
+
+                    <span>
+                      ${(Number(item.unit_price) * item.quantity).toFixed(2)}
+                    </span>
                   </li>
                 ))}
               </ul>
             </div>
 
+            {/* Total calculated by the backend */}
             <div className="order-total">
               <span>Total</span>
-              <span>${order.total.toFixed(2)}</span>
+              <span>${Number(order.total_amount).toFixed(2)}</span>
             </div>
 
-            {/* Only shown when the customer wrote a note */}
-            {order.notes && (
+            {/* Customer notes */}
+            {order.order_notes && (
               <div>
                 <h3 className="order-section-title">Your notes</h3>
-                <p>{order.notes}</p>
+                <p>{order.order_notes}</p>
               </div>
             )}
 
