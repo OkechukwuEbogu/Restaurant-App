@@ -1,5 +1,6 @@
 // Menu.jsx - displays menu items fetched from the database
 import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 import "./Menu.css";
 import MenuCard from "../../components/MenuCard/MenuCard";
 import API_URL from "../../services/api";
@@ -8,6 +9,8 @@ import API_URL from "../../services/api";
 const dietaryOptions = ["vegan", "vegetarian", "gluten-free"];
 
 function Menu() {
+  const { t } = useTranslation();
+
   // Menu items received from the backend
   const [menuItems, setMenuItems] = useState([]);
 
@@ -43,7 +46,6 @@ function Menu() {
         // Set the price slider to the highest price from the database
         if (data.length > 0) {
           const highest = Math.max(...data.map((item) => Number(item.price)));
-
           setMaxPrice(highest);
         }
       } catch (error) {
@@ -64,6 +66,14 @@ function Menu() {
   const prices = menuItems.map((item) => Number(item.price));
   const lowestPrice = prices.length > 0 ? Math.min(...prices) : 0;
   const highestPrice = prices.length > 0 ? Math.max(...prices) : 0;
+
+  // Translate category names while keeping their database values unchanged
+  const translateCategory = (category) => {
+    if (category === "All") return t("menu.all");
+
+    const categoryKey = category.toLowerCase();
+    return t(`menu.categories.${categoryKey}`, category);
+  };
 
   // Add or remove a dietary option when its checkbox is clicked
   const toggleDiet = (diet) => {
@@ -121,17 +131,20 @@ function Menu() {
         <div className="page-banner-content">
           <p className="eyebrow eyebrow-wave">Okẹ́bo Restaurant</p>
           <h1 className="section-title">
-            Our <span className="accent">Menu</span>
+            {t("menu.ourMenu")}{" "}
+            <span className="accent">{t("menu.title")}</span>
           </h1>
         </div>
       </section>
 
       <section className="menu-page">
         {/* Show a message while the menu is loading */}
-        {loading && <p>Loading menu...</p>}
+        {loading && <p>{t("menu.loading")}</p>}
 
         {/* Show an error if the request fails */}
-        {!loading && error && <p className="menu-empty">{error}</p>}
+        {!loading && error && (
+          <p className="menu-empty">{t("menu.loadError")}</p>
+        )}
 
         {/* Display the menu after it has loaded successfully */}
         {!loading && !error && (
@@ -141,8 +154,8 @@ function Menu() {
               <input
                 className="menu-search"
                 type="search"
-                placeholder="Search dishes or ingredients..."
-                aria-label="Search the menu"
+                placeholder={t("menu.search")}
+                aria-label={t("menu.search")}
                 value={searchTerm}
                 onChange={(event) => setSearchTerm(event.target.value)}
               />
@@ -158,7 +171,7 @@ function Menu() {
                     }
                     onClick={() => setSelectedCategory(category)}
                   >
-                    {category}
+                    {translateCategory(category)}
                   </button>
                 ))}
               </div>
@@ -173,7 +186,7 @@ function Menu() {
                         checked={selectedDiets.includes(diet)}
                         onChange={() => toggleDiet(diet)}
                       />
-                      {diet}
+                      {t(`menu.dietary.${diet}`)}
                     </label>
                   ))}
                 </div>
@@ -181,7 +194,7 @@ function Menu() {
                 {menuItems.length > 0 && (
                   <div className="price-filter">
                     <label htmlFor="max-price">
-                      Up to <strong>${maxPrice}</strong>
+                      {t("menu.upTo")} <strong>${maxPrice}</strong>
                     </label>
 
                     <input
@@ -199,7 +212,7 @@ function Menu() {
 
                 {filtersActive && (
                   <button className="clear-button" onClick={clearFilters}>
-                    Clear filters
+                    {t("menu.clearFilters")}
                   </button>
                 )}
               </div>
@@ -215,7 +228,9 @@ function Menu() {
 
               return (
                 <div className="menu-section" key={category}>
-                  <h2 className="menu-section-title">{category}</h2>
+                  <h2 className="menu-section-title">
+                    {translateCategory(category)}
+                  </h2>
 
                   <div className="menu-grid">
                     {itemsInCategory.map((item) => (
@@ -236,10 +251,7 @@ function Menu() {
 
             {/* EMPTY SEARCH RESULTS */}
             {filteredItems.length === 0 && (
-              <p className="menu-empty">
-                No dishes match your search. Try different words or another
-                category.
-              </p>
+              <p className="menu-empty">{t("menu.noResults")}</p>
             )}
           </>
         )}
