@@ -29,4 +29,18 @@ i18n.use(initReactI18next).init({
   },
 });
 
+// Change the page direction whenever the language changes.
+const updatePageDirection = (language) => {
+  const isArabic = language?.startsWith("ar");
+
+  document.documentElement.dir = isArabic ? "rtl" : "ltr";
+  document.documentElement.lang = isArabic ? "ar" : language;
+};
+
+// Set the initial page direction.
+updatePageDirection(i18n.language);
+
+// Listen for future language changes.
+i18n.on("languageChanged", updatePageDirection);
+
 export default i18n;
