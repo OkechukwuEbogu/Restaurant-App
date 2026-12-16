@@ -442,24 +442,41 @@ app.delete("/api/menu/:id", async (req, res) => {
 // --------------------------------------------------
 
 // POST: Create a new order.
+
 app.post("/api/orders", async (req, res) => {
   let connection;
 
   try {
-    const { user_id, order_type, delivery_address, items } = req.body;
+    const {
+      customer_name,
+      customer_email,
+      customer_phone,
+      order_type,
+      delivery_address,
+      order_notes,
+      items,
+    } = req.body;
 
+    // Get the signed-in user's ID from the session.
+    // If the customer is a guest, userId will be null.
+    const userId = req.session?.user?.userId ?? null;
+
+    // Validate the customer's information and order details.
     if (
-      !user_id ||
+      !customer_name?.trim() ||
+      !customer_email?.trim() ||
+      !customer_phone?.trim() ||
       !["pickup", "delivery"].includes(order_type) ||
       !Array.isArray(items) ||
       items.length === 0
     ) {
       return res.status(400).json({
-        message: "Please provide a valid user, order type and items.",
+        message: "Please provide valid customer and order information.",
       });
     }
 
-    if (order_type === "delivery" && !delivery_address) {
+    // Delivery orders must have an address.
+    if (order_type === "delivery" && !delivery_address?.trim()) {
       return res.status(400).json({
         message: "Delivery address is required.",
       });
@@ -467,28 +484,35 @@ app.post("/api/orders", async (req, res) => {
 
     connection = await pool.getConnection();
 
-    // Start a transaction so the order and its items
-    // are saved together.
+    // Start a transaction.
     await connection.beginTransaction();
 
     let totalAmount = 0;
     const orderItems = [];
 
-    // Get the actual prices from the database.
+    // Retrieve the actual prices from the database.
     for (const item of items) {
+      const menuItemId = Number(item.menu_item_id);
       const quantity = Number(item.quantity);
 
-      if (!Number.isInteger(quantity) || quantity < 1) {
-        throw new Error("Each item must have a valid quantity.");
+      if (
+        !Number.isInteger(menuItemId) ||
+        menuItemId < 1 ||
+        !Number.isInteger(quantity) ||
+        quantity < 1
+      ) {
+        throw new Error("Each order item must have a valid ID and quantity.");
       }
 
       const [menuItems] = await connection.execute(
-        "SELECT menu_item_id, price FROM menu_items WHERE menu_item_id = ? AND is_available = TRUE",
-        [item.menu_item_id],
+        `SELECT menu_item_id, price
+         FROM menu_items
+         WHERE menu_item_id = ? AND is_available = TRUE`,
+        [menuItemId],
       );
 
       if (menuItems.length === 0) {
-        throw new Error(`Menu item ${item.menu_item_id} is not available.`);
+        throw new Error(`Menu item ${menuItemId} is not available.`);
       }
 
       const unitPrice = Number(menuItems[0].price);
@@ -496,28 +520,33 @@ app.post("/api/orders", async (req, res) => {
       totalAmount += unitPrice * quantity;
 
       orderItems.push({
-        menu_item_id: item.menu_item_id,
+        menu_item_id: menuItemId,
         quantity,
         unit_price: unitPrice,
       });
     }
 
-    // Insert the main order.
+    // Save the main order, including customer contact details.
     const [orderResult] = await connection.execute(
       `INSERT INTO orders
-       (user_id, order_type, delivery_address, total_amount)
-       VALUES (?, ?, ?, ?)`,
+       (user_id, customer_name, customer_email, customer_phone,
+        order_type, delivery_address, order_notes, total_amount)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
       [
-        user_id,
+        userId,
+        customer_name.trim(),
+        customer_email.trim(),
+        customer_phone.trim(),
         order_type,
-        order_type === "delivery" ? delivery_address : null,
+        order_type === "delivery" ? delivery_address.trim() : null,
+        order_notes || null,
         totalAmount,
       ],
     );
 
     const orderId = orderResult.insertId;
 
-    // Insert each item belonging to the order.
+    // Save each dish belonging to this order.
     for (const item of orderItems) {
       await connection.execute(
         `INSERT INTO order_items
@@ -527,6 +556,7 @@ app.post("/api/orders", async (req, res) => {
       );
     }
 
+    // Save everything together.
     await connection.commit();
 
     res.status(201).json({
@@ -541,7 +571,7 @@ app.post("/api/orders", async (req, res) => {
 
     console.error("Create order error:", error);
 
-    res.status(400).json({
+    res.status(error.statusCode || 400).json({
       message: error.message || "Could not place order.",
     });
   } finally {
