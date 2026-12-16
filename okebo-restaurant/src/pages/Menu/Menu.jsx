@@ -1,40 +1,80 @@
-// Menu.jsx - the full menu page (just a shell for now)
+// Menu.jsx - displays menu items fetched from the database
+import { useEffect, useState } from "react";
 import "./Menu.css";
 import MenuCard from "../../components/MenuCard/MenuCard";
-import { menuItems, categories } from "../../data/menuItems";
-import { useState } from "react";
+import API_URL from "../../services/api";
 
-// The dietary options shown as checkboxes (they must match the tags in menuItems.js)
+// The dietary options shown as checkboxes
 const dietaryOptions = ["vegan", "vegetarian", "gluten-free"];
 
-// The cheapest and most expensive dish, worked out from the data, for the slider.
-// The "..." spreads the list of prices into separate values for Math.min and Math.max.
-const lowestPrice = Math.min(...menuItems.map((item) => item.price));
-const highestPrice = Math.max(...menuItems.map((item) => item.price));
 function Menu() {
-  // What the visitor has typed in the search box
+  // Menu items received from the backend
+  const [menuItems, setMenuItems] = useState([]);
+
+  // Loading and error states for the API request
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  // Filter states
   const [searchTerm, setSearchTerm] = useState("");
-
-  // Which category button is selected ("All" means no category filter)
   const [selectedCategory, setSelectedCategory] = useState("All");
-
-  // The ticked dietary options, as a list (empty = no dietary filter)
   const [selectedDiets, setSelectedDiets] = useState([]);
+  const [maxPrice, setMaxPrice] = useState(0);
 
-  // The most the visitor wants to pay. It starts at the highest price so nothing is hidden.
-  const [maxPrice, setMaxPrice] = useState(highestPrice);
-  // Called when a checkbox is clicked: adds the option if it's missing, removes it if present
+  // Fetch available menu items when the page loads
+  useEffect(() => {
+    async function fetchMenu() {
+      try {
+        const response = await fetch(`${API_URL}/menu`);
+
+        if (!response.ok) {
+          throw new Error("Could not load the menu.");
+        }
+
+        const data = await response.json();
+
+        // Make sure the response is an array
+        if (!Array.isArray(data)) {
+          throw new Error("The menu data is not in the expected format.");
+        }
+
+        setMenuItems(data);
+
+        // Set the price slider to the highest price from the database
+        if (data.length > 0) {
+          const highest = Math.max(...data.map((item) => Number(item.price)));
+
+          setMaxPrice(highest);
+        }
+      } catch (error) {
+        console.error("Menu fetch error:", error);
+        setError(error.message);
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    fetchMenu();
+  }, []);
+
+  // Get the available categories from the database menu items
+  const categories = [...new Set(menuItems.map((item) => item.category))];
+
+  // Work out the cheapest and most expensive dishes
+  const prices = menuItems.map((item) => Number(item.price));
+  const lowestPrice = prices.length > 0 ? Math.min(...prices) : 0;
+  const highestPrice = prices.length > 0 ? Math.max(...prices) : 0;
+
+  // Add or remove a dietary option when its checkbox is clicked
   const toggleDiet = (diet) => {
     if (selectedDiets.includes(diet)) {
-      // filter() builds a NEW list without this option
       setSelectedDiets(selectedDiets.filter((d) => d !== diet));
     } else {
-      // [...list, item] builds a NEW list with the option added at the end
       setSelectedDiets([...selectedDiets, diet]);
     }
   };
 
-  // Puts every filter back to its starting value
+  // Reset all filters
   const clearFilters = () => {
     setSearchTerm("");
     setSelectedCategory("All");
@@ -42,41 +82,41 @@ function Menu() {
     setMaxPrice(highestPrice);
   };
 
-  // true if at least one filter has been changed (decides if "Clear filters" shows)
+  // Check whether any filter has been changed
   const filtersActive =
     searchTerm !== "" ||
     selectedCategory !== "All" ||
     selectedDiets.length > 0 ||
     maxPrice !== highestPrice;
 
+  // Apply the selected filters to the database menu items
   const filteredItems = menuItems.filter((item) => {
     const term = searchTerm.toLowerCase();
 
     const matchesSearch =
       item.name.toLowerCase().includes(term) ||
-      item.ingredients.join(" ").toLowerCase().includes(term);
+      (Array.isArray(item.ingredients)
+        ? item.ingredients.join(" ").toLowerCase().includes(term)
+        : false);
 
     const matchesCategory =
       selectedCategory === "All" || item.category === selectedCategory;
 
-    // every() is true only if ALL the ticked options are satisfied.
-    // With nothing ticked it is true, so no dish is hidden.
-    // A vegan dish is also fine for someone who ticked "vegetarian".
+    // Every selected dietary option must be satisfied
     const matchesDiet = selectedDiets.every(
       (diet) =>
-        item.dietary.includes(diet) ||
-        (diet === "vegetarian" && item.dietary.includes("vegan")),
+        item.dietary?.includes(diet) ||
+        (diet === "vegetarian" && item.dietary?.includes("vegan")),
     );
 
-    const matchesPrice = item.price <= maxPrice;
+    const matchesPrice = Number(item.price) <= maxPrice;
 
-    // The dish is kept only if it passes all four checks
     return matchesSearch && matchesCategory && matchesDiet && matchesPrice;
   });
+
   return (
     <main>
-      {/* The page banner: a dark area at the top, so the transparent navbar
-          blends in just like it does on the home page */}
+      {/* PAGE BANNER */}
       <section className="page-banner dark-section">
         <div className="page-banner-content">
           <p className="eyebrow eyebrow-wave">Okẹ́bo Restaurant</p>
@@ -87,113 +127,121 @@ function Menu() {
       </section>
 
       <section className="menu-page">
-        {/* THE FILTERS */}
-        <div className="menu-filters">
-          {/* value comes from state, and onChange updates the state on every keystroke.
-              event.target.value is the text currently in the box. */}
-          <input
-            className="menu-search"
-            type="search"
-            placeholder="Search dishes or ingredients..."
-            aria-label="Search the menu"
-            value={searchTerm}
-            onChange={(event) => setSearchTerm(event.target.value)}
-          />
+        {/* Show a message while the menu is loading */}
+        {loading && <p>Loading menu...</p>}
 
-          <div className="menu-categories">
-            {/* ['All', ...categories] makes a new list with "All" in front of our categories */}
-            {["All", ...categories].map((category) => (
-              <button
-                key={category}
-                // The selected button also gets the "active" class
-                className={
-                  selectedCategory === category
-                    ? "category-button active"
-                    : "category-button"
-                }
-                // Clicking changes the state, and the page updates by itself
-                onClick={() => setSelectedCategory(category)}
-              >
-                {category}
-              </button>
-            ))}
-          </div>
-          {/* DIETARY CHECKBOXES, PRICE SLIDER AND CLEAR BUTTON */}
-          <div className="menu-extra-filters">
-            <div className="diet-filters">
-              {dietaryOptions.map((diet) => (
-                <label className="diet-option" key={diet}>
-                  {/* checked comes from state, and clicking calls toggleDiet */}
-                  <input
-                    type="checkbox"
-                    checked={selectedDiets.includes(diet)}
-                    onChange={() => toggleDiet(diet)}
-                  />
-                  {diet}
-                </label>
-              ))}
-            </div>
+        {/* Show an error if the request fails */}
+        {!loading && error && <p className="menu-empty">{error}</p>}
 
-            <div className="price-filter">
-              <label htmlFor="max-price">
-                Up to <strong>${maxPrice}</strong>
-              </label>
-              {/* event.target.value is always TEXT, so Number() turns it into a number */}
+        {/* Display the menu after it has loaded successfully */}
+        {!loading && !error && (
+          <>
+            {/* FILTERS */}
+            <div className="menu-filters">
               <input
-                id="max-price"
-                type="range"
-                min={lowestPrice}
-                max={highestPrice}
-                value={maxPrice}
-                onChange={(event) => setMaxPrice(Number(event.target.value))}
+                className="menu-search"
+                type="search"
+                placeholder="Search dishes or ingredients..."
+                aria-label="Search the menu"
+                value={searchTerm}
+                onChange={(event) => setSearchTerm(event.target.value)}
               />
-            </div>
 
-            {/* Drawn only when at least one filter is active */}
-            {filtersActive && (
-              <button className="clear-button" onClick={clearFilters}>
-                Clear filters
-              </button>
-            )}
-          </div>
-        </div>
-
-        {/* THE DISHES */}
-        {categories.map((category) => {
-          // Only the dishes of this category that passed the filters
-          const itemsInCategory = filteredItems.filter(
-            (item) => item.category === category,
-          );
-
-          // If nothing is left in this category, draw nothing for it
-          if (itemsInCategory.length === 0) return null;
-
-          return (
-            <div className="menu-section" key={category}>
-              <h2 className="menu-section-title">{category}</h2>
-              <div className="menu-grid">
-                {itemsInCategory.map((item) => (
-                  <MenuCard
-                    key={item.id}
-                    id={item.id}
-                    name={item.name}
-                    description={item.description}
-                    ingredients={item.ingredients}
-                    price={item.price}
-                    dietary={item.dietary}
-                  />
+              <div className="menu-categories">
+                {["All", ...categories].map((category) => (
+                  <button
+                    key={category}
+                    className={
+                      selectedCategory === category
+                        ? "category-button active"
+                        : "category-button"
+                    }
+                    onClick={() => setSelectedCategory(category)}
+                  >
+                    {category}
+                  </button>
                 ))}
               </div>
-            </div>
-          );
-        })}
 
-        {/* If no dish passed the filters, show a message instead */}
-        {filteredItems.length === 0 && (
-          <p className="menu-empty">
-            No dishes match your search. Try different words or another
-            category.
-          </p>
+              {/* DIETARY FILTERS AND PRICE SLIDER */}
+              <div className="menu-extra-filters">
+                <div className="diet-filters">
+                  {dietaryOptions.map((diet) => (
+                    <label className="diet-option" key={diet}>
+                      <input
+                        type="checkbox"
+                        checked={selectedDiets.includes(diet)}
+                        onChange={() => toggleDiet(diet)}
+                      />
+                      {diet}
+                    </label>
+                  ))}
+                </div>
+
+                {menuItems.length > 0 && (
+                  <div className="price-filter">
+                    <label htmlFor="max-price">
+                      Up to <strong>${maxPrice}</strong>
+                    </label>
+
+                    <input
+                      id="max-price"
+                      type="range"
+                      min={lowestPrice}
+                      max={highestPrice}
+                      value={maxPrice}
+                      onChange={(event) =>
+                        setMaxPrice(Number(event.target.value))
+                      }
+                    />
+                  </div>
+                )}
+
+                {filtersActive && (
+                  <button className="clear-button" onClick={clearFilters}>
+                    Clear filters
+                  </button>
+                )}
+              </div>
+            </div>
+
+            {/* MENU DISHES */}
+            {categories.map((category) => {
+              const itemsInCategory = filteredItems.filter(
+                (item) => item.category === category,
+              );
+
+              if (itemsInCategory.length === 0) return null;
+
+              return (
+                <div className="menu-section" key={category}>
+                  <h2 className="menu-section-title">{category}</h2>
+
+                  <div className="menu-grid">
+                    {itemsInCategory.map((item) => (
+                      <MenuCard
+                        key={item.id ?? item.menu_item_id}
+                        id={item.id ?? item.menu_item_id}
+                        name={item.name}
+                        description={item.description}
+                        ingredients={item.ingredients ?? []}
+                        price={Number(item.price)}
+                        dietary={item.dietary ?? []}
+                      />
+                    ))}
+                  </div>
+                </div>
+              );
+            })}
+
+            {/* EMPTY SEARCH RESULTS */}
+            {filteredItems.length === 0 && (
+              <p className="menu-empty">
+                No dishes match your search. Try different words or another
+                category.
+              </p>
+            )}
+          </>
         )}
       </section>
     </main>
