@@ -299,5 +299,32 @@
       "delivered": "Completed",
       "cancelled": "Cancelled"
     }
+  },
+
+  "reviewsPage": {
+    "share": "Share Your",
+    "experience": "Experience",
+    "opinion": "Your Opinion",
+    "matters": "Matters",
+    "description": "We value every customer who visits Okẹ́bo. Tell us about your dining experience and help us continue improving our food and service.",
+    "pointOne": "Tell us what you enjoyed.",
+    "pointTwo": "Let us know what we could improve.",
+    "pointThree": "Help us make every visit better.",
+    "formTitle": "Write a Review",
+    "formDescription": "We would love to hear about your experience.",
+    "name": "Your Name",
+    "namePlaceholder": "Enter your name",
+    "email": "Email Address",
+    "emailPlaceholder": "Enter your email",
+    "rating": "Your Rating",
+    "stars": "stars",
+    "review": "Your Review",
+    "reviewPlaceholder": "Tell us about your experience...",
+    "submit": "Submit Review",
+    "submitting": "Submitting...",
+    "submitError": "Could not submit your review. Please try again.",
+    "success": "Thank you! Your review has been submitted successfully.",
+    "savedWithoutAnalysis": "Your review has been saved. AI analysis is temporarily unavailable.",
+    "aiNote": "Your feedback helps us understand and improve our customer experience."
   }
 }

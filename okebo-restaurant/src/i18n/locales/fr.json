@@ -299,5 +299,32 @@
       "delivered": "Terminée",
       "cancelled": "Annulée"
     }
+  },
+
+  "reviewsPage": {
+    "share": "Partagez votre",
+    "experience": "expérience",
+    "opinion": "Votre avis",
+    "matters": "compte",
+    "description": "Chaque client qui visite Okẹ́bo compte pour nous. Parlez-nous de votre expérience et aidez-nous à améliorer notre cuisine et notre service.",
+    "pointOne": "Dites-nous ce que vous avez aimé.",
+    "pointTwo": "Dites-nous ce que nous pouvons améliorer.",
+    "pointThree": "Aidez-nous à rendre chaque visite meilleure.",
+    "formTitle": "Écrire un avis",
+    "formDescription": "Nous aimerions connaître votre expérience.",
+    "name": "Votre nom",
+    "namePlaceholder": "Entrez votre nom",
+    "email": "Adresse e-mail",
+    "emailPlaceholder": "Entrez votre adresse e-mail",
+    "rating": "Votre note",
+    "stars": "étoiles",
+    "review": "Votre avis",
+    "reviewPlaceholder": "Parlez-nous de votre expérience...",
+    "submit": "Envoyer l'avis",
+    "submitting": "Envoi en cours...",
+    "submitError": "Impossible d'envoyer votre avis. Veuillez réessayer.",
+    "success": "Merci ! Votre avis a été envoyé avec succès.",
+    "savedWithoutAnalysis": "Votre avis a été enregistré. L'analyse IA est temporairement indisponible.",
+    "aiNote": "Vos commentaires nous aident à comprendre et à améliorer l'expérience client."
   }
 }

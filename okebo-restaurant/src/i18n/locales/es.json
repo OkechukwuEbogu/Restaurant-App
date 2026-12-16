@@ -300,5 +300,32 @@
       "delivered": "Completado",
       "cancelled": "Cancelado"
     }
+  },
+
+  "reviewsPage": {
+    "share": "Comparte tu",
+    "experience": "experiencia",
+    "opinion": "Tu opinión",
+    "matters": "importa",
+    "description": "Valoramos a cada cliente que visita Okẹ́bo. Cuéntanos tu experiencia y ayúdanos a mejorar nuestra comida y servicio.",
+    "pointOne": "Cuéntanos qué disfrutaste.",
+    "pointTwo": "Dinos qué podemos mejorar.",
+    "pointThree": "Ayúdanos a mejorar cada visita.",
+    "formTitle": "Escribir una reseña",
+    "formDescription": "Nos encantaría conocer tu experiencia.",
+    "name": "Tu nombre",
+    "namePlaceholder": "Escribe tu nombre",
+    "email": "Correo electrónico",
+    "emailPlaceholder": "Escribe tu correo electrónico",
+    "rating": "Tu valoración",
+    "stars": "estrellas",
+    "review": "Tu reseña",
+    "reviewPlaceholder": "Cuéntanos tu experiencia...",
+    "submit": "Enviar reseña",
+    "submitting": "Enviando...",
+    "submitError": "No se pudo enviar tu reseña. Inténtalo de nuevo.",
+    "success": "¡Gracias! Tu reseña se ha enviado correctamente.",
+    "savedWithoutAnalysis": "Tu reseña se ha guardado. El análisis de IA no está disponible temporalmente.",
+    "aiNote": "Tus comentarios nos ayudan a comprender y mejorar la experiencia de nuestros clientes."
   }
 }
