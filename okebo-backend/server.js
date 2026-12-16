@@ -773,7 +773,6 @@ app.delete("/api/orders/:id", async (req, res) => {
 app.post("/api/reservations", async (req, res) => {
   try {
     const {
-      user_id,
       customer_name,
       email,
       phone,
@@ -783,6 +782,10 @@ app.post("/api/reservations", async (req, res) => {
       occasion,
       special_request,
     } = req.body;
+
+    // Get the logged-in user's ID from the session.
+    // If the visitor is a guest, this will be null.
+    const userId = req.session?.user?.userId ?? null;
 
     if (
       !customer_name ||
@@ -821,7 +824,7 @@ app.post("/api/reservations", async (req, res) => {
         reservation_time, number_of_guests, occasion, special_request)
        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       [
-        user_id || null,
+        userId,
         customer_name,
         email,
         phone,

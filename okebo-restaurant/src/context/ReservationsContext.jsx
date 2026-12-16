@@ -1,29 +1,46 @@
-// ReservationsContext.jsx - keeps every reservation request, shared with any component
+// ReservationsContext.jsx - handles reservations through the backend
 import { createContext, useContext } from "react";
-import { useLocalStorage } from "../hooks/useLocalStorage";
+import API_URL from "../services/api";
 
 const ReservationsContext = createContext();
 
 export function ReservationsProvider({ children }) {
-  // Used exactly like useState, but saved under "okebo-reservations"
-  const [reservations, setReservations] = useLocalStorage(
-    "okebo-reservations",
-    [],
-  );
+  // Submit a reservation request to the backend
+  const addReservation = async (details) => {
+    const response = await fetch(`${API_URL}/reservations`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      credentials: "include",
+      body: JSON.stringify({
+        customer_name: details.name,
+        email: details.email,
+        phone: details.phone,
+        reservation_date: details.date,
+        reservation_time: details.time,
+        number_of_guests: details.guests,
+        occasion: details.eventType,
+        special_request: details.notes,
+      }),
+    });
 
-  // Saves a new reservation request and returns it (the form shows its details)
-  const addReservation = (details) => {
-    const newReservation = {
+    const data = await response.json();
+
+    // Display an error if the backend rejects the reservation
+    if (!response.ok) {
+      throw new Error(data.message || "Could not submit reservation.");
+    }
+
+    // Return the actual reservation reference from MySQL
+    return {
       ...details,
-      id: "RES-" + Date.now().toString().slice(-6),
-      createdAt: new Date().toISOString(),
-      status: "pending", // the admin will approve or cancel it later
+      id: data.reservationId,
+      status: "pending",
     };
-    setReservations([...reservations, newReservation]);
-    return newReservation;
   };
 
-  const value = { reservations, addReservation };
+  const value = { addReservation };
 
   return (
     <ReservationsContext.Provider value={value}>

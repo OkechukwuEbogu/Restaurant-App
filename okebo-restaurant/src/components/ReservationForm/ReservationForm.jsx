@@ -1,10 +1,8 @@
-// ReservationForm.jsx - the table reservation form. It saves the request and then
-// shows a confirmation. It's used on the Home page and on the Reservations page.
+// ReservationForm.jsx - submits reservation requests to the backend
 import { useState } from "react";
 import { useReservations } from "../../context/ReservationsContext";
 import "./ReservationForm.css";
 
-// The form's starting values (outside the component, so it's created only once)
 const emptyForm = {
   name: "",
   email: "",
@@ -16,15 +14,13 @@ const emptyForm = {
   notes: "",
 };
 
-// Today's date as "YYYY-MM-DD", used to stop people from picking a day in the past
 function getTodayString() {
   const today = new Date();
-  const month = String(today.getMonth() + 1).padStart(2, "0"); // "3" becomes "03"
+  const month = String(today.getMonth() + 1).padStart(2, "0");
   const day = String(today.getDate()).padStart(2, "0");
   return `${today.getFullYear()}-${month}-${day}`;
 }
 
-// "2026-12-05" becomes "Saturday, December 5, 2026"
 function formatDate(dateString) {
   return new Date(dateString + "T00:00:00").toLocaleDateString(undefined, {
     weekday: "long",
@@ -34,7 +30,6 @@ function formatDate(dateString) {
   });
 }
 
-// "19:30" becomes "7:30 PM"
 function formatTime(timeString) {
   return new Date("1970-01-01T" + timeString).toLocaleTimeString([], {
     hour: "numeric",
@@ -45,33 +40,48 @@ function formatTime(timeString) {
 function ReservationForm() {
   const { addReservation } = useReservations();
 
-  // All the fields in one object, like the checkout form
   const [form, setForm] = useState(emptyForm);
-
-  // The saved reservation, once submitted (null means "show the form")
   const [confirmation, setConfirmation] = useState(null);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
 
   const handleChange = (event) => {
     const { name, value } = event.target;
     setForm({ ...form, [name]: value });
   };
 
-  const handleSubmit = (event) => {
+  // Submit the reservation to the backend
+  const handleSubmit = async (event) => {
     event.preventDefault();
-    // Number() turns the guests text into a number before saving
-    const saved = addReservation({ ...form, guests: Number(form.guests) });
-    setConfirmation(saved); // switch to the confirmation view
-    setForm(emptyForm); // clear the form for next time
+
+    setLoading(true);
+    setError("");
+
+    try {
+      // Save the reservation in MySQL
+      const saved = await addReservation({
+        ...form,
+        guests: Number(form.guests),
+      });
+
+      // Show confirmation only after successful submission
+      setConfirmation(saved);
+      setForm(emptyForm);
+    } catch (error) {
+      setError(error.message || "Could not submit your reservation.");
+    } finally {
+      setLoading(false);
+    }
   };
 
-  // If a reservation was just made, show the confirmation instead of the form.
-  // (Hooks like useState always come BEFORE a return like this one.)
+  // Show the confirmation after a successful reservation
   if (confirmation) {
     return (
       <div className="reservation-confirmation">
         <h3 className="reservation-confirmation-title">
           Reservation requested
         </h3>
+
         <p>
           Thank you, {confirmation.name.split(" ")[0]}. We've received your
           request for{" "}
@@ -82,10 +92,13 @@ function ReservationForm() {
           on <strong>{formatDate(confirmation.date)}</strong> at{" "}
           <strong>{formatTime(confirmation.time)}</strong>.
         </p>
+
         <p>
           Reference: <strong>{confirmation.id}</strong>
         </p>
+
         <p>We'll be in touch to confirm your table.</p>
+
         <button
           className="btn btn-primary"
           onClick={() => setConfirmation(null)}
@@ -131,7 +144,6 @@ function ReservationForm() {
       <div className="reservation-row">
         <div>
           <label htmlFor="res-date">Date</label>
-          {/* min stops the visitor from choosing a day that has already passed */}
           <input
             id="res-date"
             name="date"
@@ -142,6 +154,7 @@ function ReservationForm() {
             onChange={handleChange}
           />
         </div>
+
         <div>
           <label htmlFor="res-time">Time</label>
           <input
@@ -153,6 +166,7 @@ function ReservationForm() {
             onChange={handleChange}
           />
         </div>
+
         <div>
           <label htmlFor="res-guests">Guests</label>
           <input
@@ -168,7 +182,6 @@ function ReservationForm() {
         </div>
       </div>
 
-      {/* A dropdown. Like the other fields, its value comes from state. */}
       <label htmlFor="res-event">Occasion</label>
       <select
         id="res-event"
@@ -192,9 +205,13 @@ function ReservationForm() {
         onChange={handleChange}
       ></textarea>
 
-      <button type="submit" className="btn btn-primary">
-        Request a Table
+      {/* Display an error if the backend rejects the reservation */}
+      {error && <p className="reservation-error">{error}</p>}
+
+      <button type="submit" className="btn btn-primary" disabled={loading}>
+        {loading ? "Submitting..." : "Request a Table"}
       </button>
+
       <p className="reservation-note">
         We’ll be in touch to confirm your table.
       </p>
