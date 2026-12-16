@@ -169,17 +169,43 @@
     "orderError": "No se pudo realizar tu pedido."
   },
 
-  "reservations": {
-    "title": "Hacer una reservación",
-    "name": "Nombre completo",
+  "reservation": {
+    "name": "Tu nombre",
     "email": "Correo electrónico",
     "phone": "Número de teléfono",
-    "date": "Fecha de reservación",
-    "time": "Hora de reservación",
-    "guests": "Número de personas",
+    "date": "Fecha",
+    "time": "Hora",
+    "guestsLabel": "Número de personas",
     "occasion": "Ocasión",
-    "notes": "Solicitudes especiales",
-    "submit": "Reservar"
+    "dining": "Comida habitual",
+    "birthday": "Fiesta de cumpleaños",
+    "corporate": "Reunión corporativa",
+    "other": "Otro evento especial",
+    "specialRequests": "Solicitudes especiales",
+    "notesPlaceholder": "Cuéntanos sobre el evento, necesidades alimentarias, asientos...",
+    "submitting": "Enviando...",
+    "requestTable": "Solicitar una mesa",
+    "submitError": "No se pudo enviar tu reserva.",
+    "confirmationTitle": "Solicitud de reserva recibida",
+    "thankYou": "Gracias",
+    "receivedRequest": "Hemos recibido tu solicitud para",
+    "guest": "persona",
+    "guests": "personas",
+    "on": "el",
+    "at": "a las",
+    "reference": "Referencia",
+    "confirmationNote": "Nos pondremos en contacto contigo para confirmar tu mesa.",
+    "anotherReservation": "Hacer otra reserva"
+  },
+  "reservationsPage": {
+    "reserve": "Reserva una",
+    "table": "mesa",
+    "planning": "¿Estás planeando algo",
+    "special": "especial?",
+    "description": "Reserva una mesa para cenar o celebra tu ocasión especial con nosotros. Elige el motivo en el formulario y cuéntanos qué tienes en mente.",
+    "birthday": "Fiestas de cumpleaños",
+    "corporate": "Reuniones corporativas",
+    "family": "Celebraciones familiares"
   },
   "auth": {
     "loginTitle": "Bienvenido de nuevo",

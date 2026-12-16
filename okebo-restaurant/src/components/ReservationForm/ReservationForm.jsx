@@ -1,6 +1,7 @@
 // ReservationForm.jsx - submits reservation requests to the backend
 import { useState } from "react";
 import { useReservations } from "../../context/ReservationsContext";
+import { useTranslation } from "react-i18next";
 import "./ReservationForm.css";
 
 const emptyForm = {
@@ -14,6 +15,14 @@ const emptyForm = {
   notes: "",
 };
 
+// Use the selected language when formatting dates and times
+const localeMap = {
+  en: "en-CA",
+  fr: "fr-CA",
+  es: "es-ES",
+  ar: "ar",
+};
+
 function getTodayString() {
   const today = new Date();
   const month = String(today.getMonth() + 1).padStart(2, "0");
@@ -21,8 +30,8 @@ function getTodayString() {
   return `${today.getFullYear()}-${month}-${day}`;
 }
 
-function formatDate(dateString) {
-  return new Date(dateString + "T00:00:00").toLocaleDateString(undefined, {
+function formatDate(dateString, locale) {
+  return new Date(dateString + "T00:00:00").toLocaleDateString(locale, {
     weekday: "long",
     year: "numeric",
     month: "long",
@@ -30,8 +39,8 @@ function formatDate(dateString) {
   });
 }
 
-function formatTime(timeString) {
-  return new Date("1970-01-01T" + timeString).toLocaleTimeString([], {
+function formatTime(timeString, locale) {
+  return new Date("1970-01-01T" + timeString).toLocaleTimeString(locale, {
     hour: "numeric",
     minute: "2-digit",
   });
@@ -39,6 +48,9 @@ function formatTime(timeString) {
 
 function ReservationForm() {
   const { addReservation } = useReservations();
+  const { t, i18n } = useTranslation();
+
+  const locale = localeMap[i18n.language.split("-")[0]] || "en-CA";
 
   const [form, setForm] = useState(emptyForm);
   const [confirmation, setConfirmation] = useState(null);
@@ -68,7 +80,7 @@ function ReservationForm() {
       setConfirmation(saved);
       setForm(emptyForm);
     } catch (error) {
-      setError(error.message || "Could not submit your reservation.");
+      setError(error.message || t("reservation.submitError"));
     } finally {
       setLoading(false);
     }
@@ -79,31 +91,35 @@ function ReservationForm() {
     return (
       <div className="reservation-confirmation">
         <h3 className="reservation-confirmation-title">
-          Reservation requested
+          {t("reservation.confirmationTitle")}
         </h3>
 
         <p>
-          Thank you, {confirmation.name.split(" ")[0]}. We've received your
-          request for{" "}
+          {t("reservation.thankYou")}, {confirmation.name.split(" ")[0]}.{" "}
+          {t("reservation.receivedRequest")}{" "}
           <strong>
             {confirmation.guests}{" "}
-            {confirmation.guests === 1 ? "guest" : "guests"}
+            {confirmation.guests === 1
+              ? t("reservation.guest")
+              : t("reservation.guests")}
           </strong>{" "}
-          on <strong>{formatDate(confirmation.date)}</strong> at{" "}
-          <strong>{formatTime(confirmation.time)}</strong>.
+          {t("reservation.on")}{" "}
+          <strong>{formatDate(confirmation.date, locale)}</strong>{" "}
+          {t("reservation.at")}{" "}
+          <strong>{formatTime(confirmation.time, locale)}</strong>.
         </p>
 
         <p>
-          Reference: <strong>{confirmation.id}</strong>
+          {t("reservation.reference")}: <strong>{confirmation.id}</strong>
         </p>
 
-        <p>We'll be in touch to confirm your table.</p>
+        <p>{t("reservation.confirmationNote")}</p>
 
         <button
           className="btn btn-primary"
           onClick={() => setConfirmation(null)}
         >
-          Make another reservation
+          {t("reservation.anotherReservation")}
         </button>
       </div>
     );
@@ -111,7 +127,7 @@ function ReservationForm() {
 
   return (
     <form className="reservation-form" onSubmit={handleSubmit}>
-      <label htmlFor="res-name">Your name</label>
+      <label htmlFor="res-name">{t("reservation.name")}</label>
       <input
         id="res-name"
         name="name"
@@ -121,7 +137,7 @@ function ReservationForm() {
         onChange={handleChange}
       />
 
-      <label htmlFor="res-email">Email</label>
+      <label htmlFor="res-email">{t("reservation.email")}</label>
       <input
         id="res-email"
         name="email"
@@ -131,7 +147,7 @@ function ReservationForm() {
         onChange={handleChange}
       />
 
-      <label htmlFor="res-phone">Phone number</label>
+      <label htmlFor="res-phone">{t("reservation.phone")}</label>
       <input
         id="res-phone"
         name="phone"
@@ -143,7 +159,7 @@ function ReservationForm() {
 
       <div className="reservation-row">
         <div>
-          <label htmlFor="res-date">Date</label>
+          <label htmlFor="res-date">{t("reservation.date")}</label>
           <input
             id="res-date"
             name="date"
@@ -156,7 +172,7 @@ function ReservationForm() {
         </div>
 
         <div>
-          <label htmlFor="res-time">Time</label>
+          <label htmlFor="res-time">{t("reservation.time")}</label>
           <input
             id="res-time"
             name="time"
@@ -168,7 +184,7 @@ function ReservationForm() {
         </div>
 
         <div>
-          <label htmlFor="res-guests">Guests</label>
+          <label htmlFor="res-guests">{t("reservation.guestsLabel")}</label>
           <input
             id="res-guests"
             name="guests"
@@ -182,25 +198,25 @@ function ReservationForm() {
         </div>
       </div>
 
-      <label htmlFor="res-event">Occasion</label>
+      <label htmlFor="res-event">{t("reservation.occasion")}</label>
       <select
         id="res-event"
         name="eventType"
         value={form.eventType}
         onChange={handleChange}
       >
-        <option value="dining">Regular dining</option>
-        <option value="birthday">Birthday party</option>
-        <option value="corporate">Corporate gathering</option>
-        <option value="other">Other special event</option>
+        <option value="dining">{t("reservation.dining")}</option>
+        <option value="birthday">{t("reservation.birthday")}</option>
+        <option value="corporate">{t("reservation.corporate")}</option>
+        <option value="other">{t("reservation.other")}</option>
       </select>
 
-      <label htmlFor="res-notes">Special requests</label>
+      <label htmlFor="res-notes">{t("reservation.specialRequests")}</label>
       <textarea
         id="res-notes"
         name="notes"
         rows="4"
-        placeholder="Tell us about the event, dietary needs, seating..."
+        placeholder={t("reservation.notesPlaceholder")}
         value={form.notes}
         onChange={handleChange}
       ></textarea>
@@ -209,12 +225,10 @@ function ReservationForm() {
       {error && <p className="reservation-error">{error}</p>}
 
       <button type="submit" className="btn btn-primary" disabled={loading}>
-        {loading ? "Submitting..." : "Request a Table"}
+        {loading ? t("reservation.submitting") : t("reservation.requestTable")}
       </button>
 
-      <p className="reservation-note">
-        We’ll be in touch to confirm your table.
-      </p>
+      <p className="reservation-note">{t("reservation.confirmationNote")}</p>
     </form>
   );
 }

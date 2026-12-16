@@ -168,17 +168,44 @@
     "total": "Total",
     "orderError": "Impossible de passer votre commande."
   },
-  "reservations": {
-    "title": "Faire une réservation",
-    "name": "Nom complet",
+
+  "reservation": {
+    "name": "Votre nom",
     "email": "Adresse e-mail",
     "phone": "Numéro de téléphone",
-    "date": "Date de réservation",
-    "time": "Heure de réservation",
-    "guests": "Nombre de personnes",
+    "date": "Date",
+    "time": "Heure",
+    "guestsLabel": "Nombre de personnes",
     "occasion": "Occasion",
-    "notes": "Demandes particulières",
-    "submit": "Réserver"
+    "dining": "Repas habituel",
+    "birthday": "Fête d'anniversaire",
+    "corporate": "Réunion professionnelle",
+    "other": "Autre événement spécial",
+    "specialRequests": "Demandes particulières",
+    "notesPlaceholder": "Parlez-nous de l'événement, des besoins alimentaires, des places...",
+    "submitting": "Envoi en cours...",
+    "requestTable": "Réserver une table",
+    "submitError": "Impossible d'envoyer votre réservation.",
+    "confirmationTitle": "Demande de réservation reçue",
+    "thankYou": "Merci",
+    "receivedRequest": "Nous avons reçu votre demande pour",
+    "guest": "personne",
+    "guests": "personnes",
+    "on": "le",
+    "at": "à",
+    "reference": "Référence",
+    "confirmationNote": "Nous vous contacterons pour confirmer votre table.",
+    "anotherReservation": "Faire une autre réservation"
+  },
+  "reservationsPage": {
+    "reserve": "Réservez une",
+    "table": "table",
+    "planning": "Vous préparez quelque chose",
+    "special": "de spécial ?",
+    "description": "Réservez une table pour le dîner ou laissez-nous accueillir votre célébration. Choisissez l'occasion dans le formulaire et dites-nous ce que vous avez en tête.",
+    "birthday": "Fêtes d'anniversaire",
+    "corporate": "Réceptions professionnelles",
+    "family": "Célébrations familiales"
   },
   "auth": {
     "loginTitle": "Bon retour",
