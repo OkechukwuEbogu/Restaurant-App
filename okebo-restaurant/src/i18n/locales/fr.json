@@ -146,15 +146,27 @@
     "checkoutNote": "Vous choisirez la livraison ou le retrait à la caisse.",
     "checkout": "Passer à la caisse"
   },
+
   "checkout": {
     "title": "Paiement",
-    "customerName": "Nom complet",
-    "email": "Adresse e-mail",
-    "phone": "Numéro de téléphone",
+    "howOrder": "Comment souhaitez-vous recevoir votre commande ?",
     "delivery": "Livraison",
     "pickup": "À emporter",
-    "address": "Adresse de livraison",
-    "placeOrder": "Commander"
+    "details": "Vos coordonnées",
+    "fullName": "Nom complet",
+    "email": "Adresse e-mail",
+    "phone": "Numéro de téléphone",
+    "deliveryAddress": "Adresse de livraison",
+    "streetAddress": "Adresse municipale",
+    "city": "Ville",
+    "pickupMessage": "Vous pouvez récupérer votre commande au 123 Example Street, Your City.",
+    "kitchenNotes": "Instructions pour la cuisine (facultatif)",
+    "notesPlaceholder": "Allergies, niveau d'épices, instructions de livraison...",
+    "placingOrder": "Commande en cours...",
+    "placeOrder": "Commander",
+    "yourOrder": "Votre commande",
+    "total": "Total",
+    "orderError": "Impossible de passer votre commande."
   },
   "reservations": {
     "title": "Faire une réservation",

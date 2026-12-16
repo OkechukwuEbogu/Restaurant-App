@@ -146,15 +146,27 @@
     "checkoutNote": "You'll choose delivery or pickup at checkout.",
     "checkout": "Proceed to Checkout"
   },
+
   "checkout": {
     "title": "Checkout",
-    "customerName": "Full Name",
-    "email": "Email Address",
-    "phone": "Phone Number",
+    "howOrder": "How would you like your order?",
     "delivery": "Delivery",
     "pickup": "Pickup",
-    "address": "Delivery Address",
-    "placeOrder": "Place Order"
+    "details": "Your details",
+    "fullName": "Full name",
+    "email": "Email",
+    "phone": "Phone number",
+    "deliveryAddress": "Delivery address",
+    "streetAddress": "Street address",
+    "city": "City",
+    "pickupMessage": "You can pick up your order at 123 Example Street, Your City.",
+    "kitchenNotes": "Notes for the kitchen (optional)",
+    "notesPlaceholder": "Allergies, spice level, delivery instructions...",
+    "placingOrder": "Placing Order...",
+    "placeOrder": "Place Order",
+    "yourOrder": "Your order",
+    "total": "Total",
+    "orderError": "Could not place your order."
   },
   "reservations": {
     "title": "Make a Reservation",

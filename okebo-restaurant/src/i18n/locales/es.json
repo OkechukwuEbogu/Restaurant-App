@@ -146,16 +146,29 @@
     "checkoutNote": "Podrás elegir entre entrega a domicilio o recogida al finalizar la compra.",
     "checkout": "Continuar al pago"
   },
+
   "checkout": {
     "title": "Finalizar compra",
-    "customerName": "Nombre completo",
+    "howOrder": "¿Cómo desea recibir su pedido?",
+    "delivery": "Entrega a domicilio",
+    "pickup": "Recogida",
+    "details": "Tus datos",
+    "fullName": "Nombre completo",
     "email": "Correo electrónico",
     "phone": "Número de teléfono",
-    "delivery": "Entrega",
-    "pickup": "Recoger",
-    "address": "Dirección de entrega",
-    "placeOrder": "Realizar pedido"
+    "deliveryAddress": "Dirección de entrega",
+    "streetAddress": "Dirección",
+    "city": "Ciudad",
+    "pickupMessage": "Puedes recoger tu pedido en 123 Example Street, Your City.",
+    "kitchenNotes": "Notas para la cocina (opcional)",
+    "notesPlaceholder": "Alergias, nivel de picante, instrucciones de entrega...",
+    "placingOrder": "Realizando pedido...",
+    "placeOrder": "Realizar pedido",
+    "yourOrder": "Tu pedido",
+    "total": "Total",
+    "orderError": "No se pudo realizar tu pedido."
   },
+
   "reservations": {
     "title": "Hacer una reservación",
     "name": "Nombre completo",

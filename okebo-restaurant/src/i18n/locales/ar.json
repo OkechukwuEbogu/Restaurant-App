@@ -149,13 +149,24 @@
 
   "checkout": {
     "title": "إتمام الطلب",
-    "customerName": "الاسم الكامل",
+    "howOrder": "كيف تفضل استلام طلبك؟",
+    "delivery": "التوصيل",
+    "pickup": "الاستلام",
+    "details": "بياناتك",
+    "fullName": "الاسم الكامل",
     "email": "البريد الإلكتروني",
     "phone": "رقم الهاتف",
-    "delivery": "توصيل",
-    "pickup": "استلام",
-    "address": "عنوان التوصيل",
-    "placeOrder": "تأكيد الطلب"
+    "deliveryAddress": "عنوان التوصيل",
+    "streetAddress": "عنوان الشارع",
+    "city": "المدينة",
+    "pickupMessage": "يمكنك استلام طلبك من 123 Example Street, Your City.",
+    "kitchenNotes": "ملاحظات للمطبخ (اختياري)",
+    "notesPlaceholder": "الحساسية، مستوى التوابل، تعليمات التوصيل...",
+    "placingOrder": "جارٍ تقديم الطلب...",
+    "placeOrder": "تقديم الطلب",
+    "yourOrder": "طلبك",
+    "total": "الإجمالي",
+    "orderError": "تعذر تقديم طلبك."
   },
   "reservations": {
     "title": "احجز طاولة",

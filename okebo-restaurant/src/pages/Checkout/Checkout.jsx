@@ -3,12 +3,14 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useCart } from "../../context/CartContext";
 import { useOrders } from "../../context/OrdersContext";
+import { useTranslation } from "react-i18next";
 import "./Checkout.css";
 
 function Checkout() {
   const { cartItems, cartTotal, clearCart } = useCart();
   const { placeOrder } = useOrders();
   const navigate = useNavigate();
+  const { t } = useTranslation();
 
   // Form fields
   const [form, setForm] = useState({
@@ -52,7 +54,7 @@ function Checkout() {
       navigate(`/order/${result.orderId}`);
     } catch (error) {
       // Display any error returned by the backend
-      setError(error.message || "Could not place your order.");
+      setError(error.message || t("checkout.orderError"));
     } finally {
       setLoading(false);
     }
@@ -64,7 +66,7 @@ function Checkout() {
         <div className="page-banner-content">
           <p className="eyebrow eyebrow-wave">Okẹ́bo Restaurant</p>
           <h1 className="section-title">
-            <span className="accent">Checkout</span>
+            <span className="accent">{t("checkout.title")}</span>
           </h1>
         </div>
       </section>
@@ -72,18 +74,16 @@ function Checkout() {
       <section className="checkout-page">
         {cartItems.length === 0 ? (
           <div className="checkout-empty">
-            <p>Your cart is empty.</p>
+            <p>{t("cart.empty")}</p>
             <Link to="/menu" className="btn btn-primary">
-              Browse the Menu
+              {t("cart.browseMenu")}
             </Link>
           </div>
         ) : (
           <div className="checkout-layout">
             {/* LEFT: the form */}
             <form className="checkout-form" onSubmit={handleSubmit}>
-              <h2 className="checkout-heading">
-                How would you like your order?
-              </h2>
+              <h2 className="checkout-heading">{t("checkout.howOrder")}</h2>
 
               <div className="order-type">
                 <label
@@ -100,7 +100,7 @@ function Checkout() {
                     checked={form.orderType === "delivery"}
                     onChange={handleChange}
                   />
-                  Delivery
+                  {t("checkout.delivery")}
                 </label>
 
                 <label
@@ -117,13 +117,13 @@ function Checkout() {
                     checked={form.orderType === "pickup"}
                     onChange={handleChange}
                   />
-                  Pickup
+                  {t("checkout.pickup")}
                 </label>
               </div>
 
-              <h2 className="checkout-heading">Your details</h2>
+              <h2 className="checkout-heading">{t("checkout.details")}</h2>
 
-              <label htmlFor="name">Full name</label>
+              <label htmlFor="name">{t("checkout.fullName")}</label>
               <input
                 id="name"
                 name="name"
@@ -133,7 +133,7 @@ function Checkout() {
                 onChange={handleChange}
               />
 
-              <label htmlFor="email">Email</label>
+              <label htmlFor="email">{t("checkout.email")}</label>
               <input
                 id="email"
                 name="email"
@@ -143,7 +143,7 @@ function Checkout() {
                 onChange={handleChange}
               />
 
-              <label htmlFor="phone">Phone number</label>
+              <label htmlFor="phone">{t("checkout.phone")}</label>
               <input
                 id="phone"
                 name="phone"
@@ -156,9 +156,11 @@ function Checkout() {
               {/* Show address fields only for delivery */}
               {form.orderType === "delivery" && (
                 <>
-                  <h2 className="checkout-heading">Delivery address</h2>
+                  <h2 className="checkout-heading">
+                    {t("checkout.deliveryAddress")}
+                  </h2>
 
-                  <label htmlFor="address">Street address</label>
+                  <label htmlFor="address">{t("checkout.streetAddress")}</label>
                   <input
                     id="address"
                     name="address"
@@ -168,7 +170,7 @@ function Checkout() {
                     onChange={handleChange}
                   />
 
-                  <label htmlFor="city">City</label>
+                  <label htmlFor="city">{t("checkout.city")}</label>
                   <input
                     id="city"
                     name="city"
@@ -182,17 +184,15 @@ function Checkout() {
 
               {/* Pickup location */}
               {form.orderType === "pickup" && (
-                <p className="checkout-note">
-                  You can pick up your order at 123 Example Street, Your City.
-                </p>
+                <p className="checkout-note">{t("checkout.pickupMessage")}</p>
               )}
 
-              <label htmlFor="notes">Notes for the kitchen (optional)</label>
+              <label htmlFor="notes">{t("checkout.kitchenNotes")}</label>
               <textarea
                 id="notes"
                 name="notes"
                 rows="3"
-                placeholder="Allergies, spice level, delivery instructions..."
+                placeholder={t("checkout.notesPlaceholder")}
                 value={form.notes}
                 onChange={handleChange}
               ></textarea>
@@ -205,13 +205,17 @@ function Checkout() {
                 className="btn btn-primary"
                 disabled={loading}
               >
-                {loading ? "Placing Order..." : "Place Order"}
+                {loading
+                  ? t("checkout.placingOrder")
+                  : t("checkout.placeOrder")}
               </button>
             </form>
 
             {/* RIGHT: order summary */}
             <aside className="checkout-summary">
-              <h2 className="checkout-summary-title">Your order</h2>
+              <h2 className="checkout-summary-title">
+                {t("checkout.yourOrder")}
+              </h2>
 
               <ul className="checkout-summary-list">
                 {cartItems.map((item) => (
@@ -225,7 +229,7 @@ function Checkout() {
               </ul>
 
               <div className="checkout-summary-total">
-                <span>Total</span>
+                <span>{t("checkout.total")}</span>
                 <span>${cartTotal.toFixed(2)}</span>
               </div>
             </aside>
