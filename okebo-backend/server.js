@@ -213,6 +213,21 @@ app.post("/api/signin", async (req, res) => {
   }
 });
 
+// Check whether a user has an active session.
+app.get("/api/profile", (req, res) => {
+  // No session or no authenticated user.
+  if (!req.session || !req.session.user) {
+    return res.status(401).json({
+      message: "Not authenticated.",
+    });
+  }
+
+  // Return the authenticated user's information.
+  res.json({
+    user: req.session.user,
+  });
+});
+
 // Ends the session: deletes it from MySQL and clears the browser's cookie
 app.post("/api/logout", (req, res) => {
   req.session.destroy((error) => {

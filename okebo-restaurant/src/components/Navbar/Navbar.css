@@ -51,7 +51,6 @@
 
 /* ---------- Mobile menu ---------- */
 
-/* On large screens, hide the hamburger button and the extra mobile button */
 .navbar-toggle {
   display: none;
   background: none;
@@ -60,36 +59,28 @@
   font-size: 1.8rem;
   cursor: pointer;
 }
+
 .navbar-links .navbar-reserve-mobile {
   display: none;
 }
 
-/* The button inside the menu should not turn gold-on-gold when hovered */
 .navbar-links .btn:hover {
   color: var(--color-dark);
 }
 
-/* These rules apply only when the screen is 768px wide or narrower */
 @media (max-width: 768px) {
-  /* Show the hamburger button */
   .navbar-toggle {
     display: block;
-    /* was ".navbar > .btn": the button now lives inside .navbar-actions */
-    .navbar-actions .btn {
-      display: none;
-    }
   }
 
-  /* Hide the normal Reserve button (a direct child of the navbar) */
-  .navbar > .btn {
+  .navbar-actions .navbar-reserve-desktop {
     display: none;
   }
 
-  /* The links become a dropdown panel under the bar, hidden until opened */
   .navbar-links {
     display: none;
     position: absolute;
-    top: 100%; /* directly below the navbar */
+    top: 100%;
     left: 0;
     width: 100%;
     flex-direction: column;
@@ -99,16 +90,15 @@
     background-color: rgba(30, 18, 11, 0.97);
   }
 
-  /* When the "open" class is on, show the panel */
   .navbar-links.open {
     display: flex;
   }
 
-  /* Show the mobile copy of the button inside the panel */
   .navbar-links .navbar-reserve-mobile {
     display: inline-block;
   }
 }
+
 /* ---------- Cart icon and actions group ---------- */
 
 .navbar-actions {
@@ -143,4 +133,67 @@
   color: var(--color-cream);
   background-color: var(--color-primary);
   border-radius: 999px;
+}
+
+/* ---------- Authentication ---------- */
+
+.navbar-user {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.navbar-avatar {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background-color: var(--color-secondary);
+  color: var(--color-dark);
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.navbar-user-email {
+  font-size: 0.85rem;
+}
+
+.navbar-signout {
+  background: none;
+  border: none;
+  color: var(--color-cream);
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.navbar-signout:hover {
+  color: var(--color-secondary);
+}
+
+/* ---------- Mobile authentication ---------- */
+
+@media (max-width: 768px) {
+  .navbar {
+    padding: 1rem 1.25rem;
+  }
+
+  .navbar-actions .navbar-reserve-desktop {
+    display: none;
+  }
+
+  .navbar-links .navbar-user {
+    justify-content: center;
+  }
+
+  .navbar-links .navbar-signout {
+    display: inline-block;
+  }
+
+  .navbar-user-email {
+    font-size: 0.8rem;
+  }
 }

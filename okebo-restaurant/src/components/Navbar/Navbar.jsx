@@ -3,38 +3,41 @@ import "./Navbar.css";
 import { Link } from "react-router-dom";
 import { LuShoppingBag } from "react-icons/lu";
 import { useCart } from "../../context/CartContext";
+import { useAuth } from "../../context/AuthContext";
 
 function Navbar() {
-  // "scrolled" remembers whether the user has scrolled down (false = still at the top)
   const [scrolled, setScrolled] = useState(false);
-  // "menuOpen" remembers whether the mobile dropdown menu is showing
   const [menuOpen, setMenuOpen] = useState(false);
-  // Take the item count out of the shared cart box
-  const { cartCount } = useCart();
 
-  // useEffect runs once, when the navbar first appears on the page
+  const { cartCount } = useCart();
+  const { currentUser, loading, signout } = useAuth();
+
+  // Get the first letter of the user's email.
+  const userInitial = currentUser?.email?.charAt(0).toUpperCase();
+
+  // Handle scrolling.
   useEffect(() => {
-    // This function runs every time the user scrolls
     const handleScroll = () => {
-      // window.scrollY = how many pixels we have scrolled down
       setScrolled(window.scrollY > 50);
     };
 
-    // Start listening for scroll events
     window.addEventListener("scroll", handleScroll);
 
-    // Cleanup: stop listening if the navbar is ever removed from the page
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  // Sign out the current user.
+  const handleSignout = async () => {
+    await signout();
+    setMenuOpen(false);
+  };
+
   return (
     <header className={scrolled ? "navbar navbar-scrolled" : "navbar"}>
-      <a href="/" className="navbar-logo">
+      <Link to="/" className="navbar-logo">
         Okẹ́bo
-      </a>
+      </Link>
 
-      {/* The "open" class is added only when menuOpen is true.
-          Clicking a link closes the menu again. */}
       <nav
         className={menuOpen ? "navbar-links open" : "navbar-links"}
         onClick={() => setMenuOpen(false)}
@@ -43,10 +46,36 @@ function Navbar() {
         <Link to="/menu">Menu</Link>
         <Link to="/#story">Our Story</Link>
         <Link to="/#gallery">Gallery</Link>
-        {/* "Visit" stays a normal <a> because the footer exists on every page */}
         <a href="#visit">Visit</a>
 
-        {/* The mobile copy of the Reserve button */}
+        {/* Authentication links for visitors. */}
+        {!loading && !currentUser && (
+          <>
+            <Link to="/login">Sign in</Link>
+            <Link to="/signup">Sign up</Link>
+          </>
+        )}
+
+        {/* Links for signed-in customers and administrators. */}
+        {!loading && currentUser && (
+          <>
+            {currentUser.role === "admin" && (
+              <Link to="/admin">Admin Dashboard</Link>
+            )}
+
+            <div className="navbar-user">
+              <span className="navbar-avatar" title={currentUser.email}>
+                {userInitial}
+              </span>
+              <span className="navbar-user-email">{currentUser.email}</span>
+            </div>
+
+            <button className="navbar-signout" onClick={handleSignout}>
+              Sign out
+            </button>
+          </>
+        )}
+
         <Link
           to="/reservations"
           className="btn btn-light navbar-reserve-mobile"
@@ -55,15 +84,16 @@ function Navbar() {
         </Link>
       </nav>
 
-      {/* The right side: Reserve button, cart icon and hamburger button */}
       <div className="navbar-actions">
-        <Link to="/reservations" className="btn btn-light">
+        <Link
+          to="/reservations"
+          className="btn btn-light navbar-reserve-desktop"
+        >
           Reserve a Table
         </Link>
 
         <Link to="/cart" className="navbar-cart" aria-label="Open your cart">
           <LuShoppingBag />
-          {/* The red circle with the number only appears when the cart has something in it */}
           {cartCount > 0 && <span className="cart-badge">{cartCount}</span>}
         </Link>
 
@@ -71,6 +101,7 @@ function Navbar() {
           className="navbar-toggle"
           onClick={() => setMenuOpen(!menuOpen)}
           aria-label="Open or close the menu"
+          aria-expanded={menuOpen}
         >
           {menuOpen ? "✕" : "☰"}
         </button>
