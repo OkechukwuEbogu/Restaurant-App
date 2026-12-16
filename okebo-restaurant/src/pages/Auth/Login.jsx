@@ -2,10 +2,12 @@
 import { useState } from "react";
 import { Link, Navigate } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
+import { useTranslation } from "react-i18next";
 import "./Auth.css";
 
 function Login() {
   const { currentUser, signin } = useAuth();
+  const { t } = useTranslation();
 
   const [form, setForm] = useState({ email: "", password: "" });
   const [error, setError] = useState("");
@@ -26,7 +28,7 @@ function Login() {
     setLoading(false);
 
     if (!result.success) {
-      setError(result.message);
+      setError(t("loginPage.loginError"));
     }
   };
 
@@ -41,17 +43,18 @@ function Login() {
         <div className="page-banner-content">
           <p className="eyebrow eyebrow-wave">Okẹ́bo Restaurant</p>
           <h1 className="section-title">
-            Welcome <span className="accent">back</span>
+            {t("loginPage.welcome")}{" "}
+            <span className="accent">{t("loginPage.back")}</span>
           </h1>
         </div>
       </section>
 
       <section className="auth-page">
         <div className="auth-card">
-          <h2 className="auth-title">Sign in</h2>
+          <h2 className="auth-title">{t("loginPage.title")}</h2>
 
           <form className="auth-form" onSubmit={handleSubmit}>
-            <label htmlFor="email">Email</label>
+            <label htmlFor="email">{t("loginPage.email")}</label>
             <input
               id="email"
               name="email"
@@ -62,7 +65,7 @@ function Login() {
               onChange={handleChange}
             />
 
-            <label htmlFor="password">Password</label>
+            <label htmlFor="password">{t("loginPage.password")}</label>
             <input
               id="password"
               name="password"
@@ -84,12 +87,13 @@ function Login() {
               className="btn btn-primary"
               disabled={loading}
             >
-              {loading ? "Signing in..." : "Sign in"}
+              {loading ? t("loginPage.signingIn") : t("loginPage.signIn")}
             </button>
           </form>
 
           <p className="auth-switch">
-            New to Okẹ́bo? <Link to="/signup">Create an account</Link>
+            {t("loginPage.newCustomer")}{" "}
+            <Link to="/signup">{t("loginPage.createAccount")}</Link>
           </p>
         </div>
       </section>

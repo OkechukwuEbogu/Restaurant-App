@@ -2,10 +2,12 @@
 import { useState } from "react";
 import { Link, Navigate } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
+import { useTranslation } from "react-i18next";
 import "./Auth.css";
 
 function Signup() {
   const { currentUser, signup, signin } = useAuth();
+  const { t } = useTranslation();
 
   const [form, setForm] = useState({ email: "", password: "" });
   const [error, setError] = useState("");
@@ -36,9 +38,7 @@ function Signup() {
     setLoading(false);
 
     if (!signinResult.success) {
-      setError(
-        "Your account was created, but signing in failed. Please sign in.",
-      );
+      setError(t("signupPage.signinError"));
     }
   };
 
@@ -53,17 +53,17 @@ function Signup() {
         <div className="page-banner-content">
           <p className="eyebrow eyebrow-wave">Okẹ́bo Restaurant</p>
           <h1 className="section-title">
-            Join <span className="accent">Okẹ́bo</span>
+            {t("signupPage.join")} <span className="accent">Okẹ́bo</span>
           </h1>
         </div>
       </section>
 
       <section className="auth-page">
         <div className="auth-card">
-          <h2 className="auth-title">Create your account</h2>
+          <h2 className="auth-title">{t("signupPage.title")}</h2>
 
           <form className="auth-form" onSubmit={handleSubmit}>
-            <label htmlFor="email">Email</label>
+            <label htmlFor="email">{t("signupPage.email")}</label>
             <input
               id="email"
               name="email"
@@ -74,7 +74,7 @@ function Signup() {
               onChange={handleChange}
             />
 
-            <label htmlFor="password">Password</label>
+            <label htmlFor="password">{t("signupPage.password")}</label>
             <input
               id="password"
               name="password"
@@ -86,7 +86,7 @@ function Signup() {
               onChange={handleChange}
             />
 
-            <p className="auth-hint">At least 8 characters.</p>
+            <p className="auth-hint">{t("signupPage.passwordHint")}</p>
 
             {error && (
               <p className="auth-error" role="alert">
@@ -99,12 +99,15 @@ function Signup() {
               className="btn btn-primary"
               disabled={loading}
             >
-              {loading ? "Creating account..." : "Create account"}
+              {loading
+                ? t("signupPage.creating")
+                : t("signupPage.createAccount")}
             </button>
           </form>
 
           <p className="auth-switch">
-            Already have an account? <Link to="/login">Sign in</Link>
+            {t("signupPage.existingCustomer")}{" "}
+            <Link to="/login">{t("signupPage.signIn")}</Link>
           </p>
         </div>
       </section>

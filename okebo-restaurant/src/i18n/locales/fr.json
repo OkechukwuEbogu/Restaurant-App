@@ -43,6 +43,30 @@
       "cancelled": "Annulée"
     }
   },
+  "signupPage": {
+    "join": "Rejoignez",
+    "title": "Créer votre compte",
+    "email": "Adresse e-mail",
+    "password": "Mot de passe",
+    "passwordHint": "Au moins 8 caractères.",
+    "creating": "Création du compte...",
+    "createAccount": "Créer un compte",
+    "existingCustomer": "Vous avez déjà un compte ?",
+    "signIn": "Se connecter",
+    "signinError": "Votre compte a été créé, mais la connexion a échoué. Veuillez vous connecter."
+  },
+  "loginPage": {
+    "welcome": "Bon retour",
+    "back": "!",
+    "title": "Connexion",
+    "email": "Adresse e-mail",
+    "password": "Mot de passe",
+    "signIn": "Se connecter",
+    "signingIn": "Connexion en cours...",
+    "newCustomer": "Nouveau chez Okẹ́bo ?",
+    "createAccount": "Créer un compte",
+    "loginError": "Connexion impossible. Vérifiez votre adresse e-mail et votre mot de passe."
+  },
   "home": {
     "heroEyebrow": "Cuisine ouest-africaine · À partager",
     "heroTitle": "De vraies saveurs, faites pour être",

@@ -43,6 +43,31 @@
       "cancelled": "Cancelado"
     }
   },
+  "signupPage": {
+    "join": "Únete a",
+    "title": "Crea tu cuenta",
+    "email": "Correo electrónico",
+    "password": "Contraseña",
+    "passwordHint": "Al menos 8 caracteres.",
+    "creating": "Creando cuenta...",
+    "createAccount": "Crear cuenta",
+    "existingCustomer": "¿Ya tienes una cuenta?",
+    "signIn": "Iniciar sesión",
+    "signinError": "Tu cuenta se creó, pero no se pudo iniciar sesión. Por favor, inicia sesión."
+  },
+  "loginPage": {
+    "welcome": "Te damos la bienvenida",
+    "back": "de nuevo",
+    "title": "Iniciar sesión",
+    "email": "Correo electrónico",
+    "password": "Contraseña",
+    "signIn": "Iniciar sesión",
+    "signingIn": "Iniciando sesión...",
+    "newCustomer": "¿Nuevo en Okẹ́bo?",
+    "createAccount": "Crear una cuenta",
+    "loginError": "No se pudo iniciar sesión. Comprueba tu correo electrónico y contraseña."
+  },
+
   "home": {
     "heroEyebrow": "Cocina de África Occidental · Para compartir",
     "heroTitle": "Sabor auténtico, hecho para",
