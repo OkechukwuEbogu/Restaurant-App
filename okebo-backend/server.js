@@ -149,6 +149,53 @@ function formatMenuItem(item) {
 }
 
 // --------------------------------------------------
+// AI SENTIMENT ANALYSIS
+// --------------------------------------------------
+
+async function analyzeSentiment(reviewText) {
+  // Send the customer review to the locally running Ollama model.
+  const response = await fetch("http://localhost:11434/api/chat", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      model: "qwen3:8b",
+      stream: false,
+      format: "json",
+      messages: [
+        {
+          role: "system",
+          content: `You are a restaurant customer feedback analyst.
+Analyse the customer's feedback and return valid JSON with exactly these fields:
+{
+  "overall_sentiment": "positive, negative, or neutral",
+  "positive_points": ["positive feedback"],
+  "negative_points": ["negative feedback"],
+  "suggested_improvement": "a practical suggestion"
+}
+Classify the overall sentiment based on the customer's complete experience.
+Return only the JSON object.`,
+        },
+        {
+          role: "user",
+          content: reviewText,
+        },
+      ],
+    }),
+  });
+
+  if (!response.ok) {
+    throw new Error("AI sentiment analysis failed.");
+  }
+
+  const data = await response.json();
+
+  // Convert the AI's JSON response into a JavaScript object.
+  return JSON.parse(data.message.content);
+}
+
+// --------------------------------------------------
 // HOME ROUTE
 // --------------------------------------------------
 
@@ -509,6 +556,142 @@ app.delete("/api/menu/:id", requireAdmin, async (req, res) => {
 
     res.status(500).json({
       message: "Could not delete menu item.",
+    });
+  }
+});
+
+// --------------------------------------------------
+// REVIEW ROUTES
+// --------------------------------------------------
+
+// POST: Submit a customer review and analyse its sentiment.
+app.post("/api/reviews", async (req, res) => {
+  try {
+    const { customer_name, customer_email, rating, review_text } = req.body;
+
+    // Validate the submitted review.
+    const numericRating = Number(rating);
+
+    if (
+      !customer_name?.trim() ||
+      !customer_email?.trim() ||
+      !Number.isInteger(numericRating) ||
+      numericRating < 1 ||
+      numericRating > 5 ||
+      !review_text?.trim()
+    ) {
+      return res.status(400).json({
+        message: "Please provide valid review information.",
+      });
+    }
+
+    // Save the original review before calling the AI.
+    const [result] = await pool.execute(
+      `INSERT INTO reviews
+        (customer_name, customer_email, rating, review_text)
+        VALUES (?, ?, ?, ?)`,
+      [
+        customer_name.trim(),
+        customer_email.trim(),
+        numericRating,
+        review_text.trim(),
+      ],
+    );
+
+    const reviewId = result.insertId;
+
+    try {
+      // Ask Ollama to analyse the customer's review.
+      const analysis = await analyzeSentiment(review_text.trim());
+
+      const sentiment = analysis.overall_sentiment?.toLowerCase();
+
+      // Make sure the AI returned an acceptable sentiment.
+      if (
+        !["positive", "negative", "neutral"].includes(sentiment) ||
+        !Array.isArray(analysis.positive_points) ||
+        !Array.isArray(analysis.negative_points) ||
+        typeof analysis.suggested_improvement !== "string"
+      ) {
+        throw new Error("AI returned an invalid analysis.");
+      }
+
+      // Save the AI analysis in MySQL.
+      await pool.execute(
+        `UPDATE reviews
+          SET overall_sentiment = ?,
+              positive_points = ?,
+              negative_points = ?,
+              suggested_improvement = ?,
+              analysis_status = 'completed'
+          WHERE review_id = ?`,
+        [
+          sentiment,
+          JSON.stringify(analysis.positive_points),
+          JSON.stringify(analysis.negative_points),
+          analysis.suggested_improvement,
+          reviewId,
+        ],
+      );
+
+      return res.status(201).json({
+        message: "Review submitted and analysed successfully.",
+        reviewId,
+        analysisStatus: "completed",
+        analysis,
+      });
+    } catch (aiError) {
+      // The review remains saved even if AI analysis fails.
+      console.error("Sentiment analysis error:", aiError);
+
+      await pool.execute(
+        "UPDATE reviews SET analysis_status = 'failed' WHERE review_id = ?",
+        [reviewId],
+      );
+
+      return res.status(201).json({
+        message: "Review saved, but AI analysis could not be completed.",
+        reviewId,
+        analysisStatus: "failed",
+      });
+    }
+  } catch (error) {
+    console.error("Submit review error:", error);
+
+    res.status(500).json({
+      message: "Could not submit your review.",
+    });
+  }
+});
+
+// GET: Retrieve all customer reviews (admin only).
+app.get("/api/reviews", requireAdmin, async (req, res) => {
+  try {
+    const [reviews] = await pool.execute(
+      `SELECT *
+        FROM reviews
+        ORDER BY created_at DESC`,
+    );
+
+    // Convert JSON columns into JavaScript arrays.
+    const formattedReviews = reviews.map((review) => ({
+      ...review,
+      positive_points:
+        typeof review.positive_points === "string"
+          ? JSON.parse(review.positive_points)
+          : review.positive_points || [],
+      negative_points:
+        typeof review.negative_points === "string"
+          ? JSON.parse(review.negative_points)
+          : review.negative_points || [],
+    }));
+
+    res.json(formattedReviews);
+  } catch (error) {
+    console.error("Get reviews error:", error);
+
+    res.status(500).json({
+      message: "Could not retrieve customer reviews.",
     });
   }
 });
