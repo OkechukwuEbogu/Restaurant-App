@@ -1,0 +1,195 @@
+/* AdminDashboard.css - styles for the Okebo admin dashboard */
+
+.admin-dashboard {
+  max-width: 1100px;
+  min-height: 65vh;
+  margin: 0 auto;
+  padding: 4rem 2rem;
+  color: var(--color-text);
+}
+
+.dashboard-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2.5rem;
+}
+
+.dashboard-eyebrow {
+  color: var(--color-primary);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  margin-bottom: 0.5rem;
+}
+
+.dashboard-heading h1 {
+  color: var(--color-primary);
+  font-size: clamp(2rem, 5vw, 3rem);
+  margin-bottom: 0.5rem;
+}
+
+.dashboard-welcome {
+  opacity: 0.75;
+}
+
+/* ---------- Statistics cards ---------- */
+
+.dashboard-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 1.25rem;
+  margin-bottom: 4rem;
+}
+
+.dashboard-stat-card {
+  padding: 1.5rem;
+  background-color: #fffdf9;
+  border: 1px solid rgba(43, 27, 18, 0.12);
+  border-radius: 6px;
+  box-shadow: 0 3px 12px rgba(43, 27, 18, 0.04);
+}
+
+.stat-card-top {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.stat-icon {
+  font-size: 1.5rem;
+}
+
+.stat-title {
+  font-size: 0.95rem;
+  opacity: 0.75;
+}
+
+.stat-value {
+  color: var(--color-primary);
+  font-size: 2.5rem;
+  font-weight: 700;
+}
+
+/* ---------- Upcoming reservations ---------- */
+
+.dashboard-section {
+  margin-bottom: 3rem;
+}
+
+.dashboard-section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.dashboard-section-heading h2 {
+  color: var(--color-primary);
+  font-size: 1.8rem;
+}
+
+.reservation-count {
+  padding: 0.5rem 1rem;
+  color: var(--color-primary);
+  background-color: rgba(156, 61, 27, 0.1);
+  border-radius: 999px;
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+.dashboard-table-wrapper {
+  overflow-x: auto;
+  background-color: #fffdf9;
+  border: 1px solid rgba(43, 27, 18, 0.12);
+  border-radius: 6px;
+}
+
+.dashboard-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  min-width: 750px;
+}
+
+.dashboard-table th,
+.dashboard-table td {
+  padding: 1rem;
+  border-bottom: 1px solid rgba(43, 27, 18, 0.1);
+}
+
+.dashboard-table th {
+  color: var(--color-primary);
+  background-color: rgba(156, 61, 27, 0.06);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.dashboard-table td {
+  font-size: 0.9rem;
+}
+
+.dashboard-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.dashboard-table tbody tr:hover {
+  background-color: rgba(156, 61, 27, 0.035);
+}
+
+.reservation-email {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.8rem;
+  opacity: 0.65;
+}
+
+.occasion-text {
+  text-transform: capitalize;
+}
+
+/* Reservation status labels */
+
+.reservation-status {
+  display: inline-block;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  background-color: rgba(156, 61, 27, 0.1);
+  color: var(--color-primary);
+  font-size: 0.8rem;
+  text-transform: capitalize;
+}
+
+/* Empty, loading and error messages */
+
+.dashboard-message,
+.dashboard-empty {
+  padding: 2rem 0;
+  opacity: 0.7;
+}
+
+.dashboard-error {
+  padding: 1rem;
+  color: #a32626;
+  background-color: #fff0f0;
+  border-radius: 4px;
+}
+
+/* ---------- Responsive layout ---------- */
+
+@media (max-width: 600px) {
+  .admin-dashboard {
+    padding: 3rem 1rem;
+  }
+
+  .dashboard-section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .dashboard-stat-card {
+    padding: 1.25rem;
+  }
+}

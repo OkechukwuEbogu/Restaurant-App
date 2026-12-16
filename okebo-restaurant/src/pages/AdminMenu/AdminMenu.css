@@ -1,0 +1,361 @@
+/* AdminMenu.css - Okebo menu management styles */
+
+.admin-menu {
+  max-width: 1100px;
+  min-height: 65vh;
+  margin: 0 auto;
+  padding: 4rem 2rem;
+  color: var(--color-text);
+}
+
+/* PAGE HEADING */
+
+.admin-menu-heading {
+  margin-bottom: 2.5rem;
+}
+
+.admin-menu-eyebrow {
+  color: var(--color-primary);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  margin-bottom: 0.5rem;
+}
+
+.admin-menu-heading h1 {
+  color: var(--color-primary);
+  font-size: clamp(2rem, 5vw, 3rem);
+  margin-bottom: 0.5rem;
+}
+
+.admin-menu-heading p:last-child {
+  opacity: 0.75;
+}
+
+/* FORM SECTION */
+
+.admin-menu-form-section {
+  padding: 2rem;
+  margin-bottom: 4rem;
+  background-color: #fffdf9;
+  border: 1px solid rgba(43, 27, 18, 0.12);
+  border-radius: 6px;
+  box-shadow: 0 3px 12px rgba(43, 27, 18, 0.04);
+}
+
+.admin-menu-form-section h2,
+.admin-menu-list-section h2 {
+  color: var(--color-primary);
+  font-size: 1.6rem;
+  margin-bottom: 1.5rem;
+}
+
+.admin-menu-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.admin-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+}
+
+.admin-menu-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.admin-menu-form input:not([type="checkbox"]),
+.admin-menu-form select,
+.admin-menu-form textarea {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  color: var(--color-text);
+  background-color: #fff;
+  border: 1px solid rgba(43, 27, 18, 0.2);
+  border-radius: 5px;
+  box-sizing: border-box;
+}
+
+.admin-menu-form textarea {
+  resize: vertical;
+}
+
+.admin-menu-form input:focus,
+.admin-menu-form select:focus,
+.admin-menu-form textarea:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(156, 61, 27, 0.12);
+}
+
+.admin-availability-field {
+  flex-direction: row !important;
+  align-items: center;
+  align-self: center;
+  gap: 0.7rem !important;
+}
+
+.admin-availability-field input {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--color-primary);
+}
+
+/* FORM BUTTONS */
+
+.admin-form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+
+.admin-save-button,
+.admin-cancel-button {
+  padding: 0.8rem 1.5rem;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.admin-save-button {
+  color: var(--color-cream);
+  background-color: var(--color-primary);
+  border: 1px solid var(--color-primary);
+}
+
+.admin-save-button:hover {
+  opacity: 0.85;
+}
+
+.admin-save-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.admin-cancel-button {
+  color: var(--color-primary);
+  background: transparent;
+  border: 1px solid var(--color-primary);
+}
+
+.admin-cancel-button:hover {
+  background-color: rgba(156, 61, 27, 0.08);
+}
+
+/* SUCCESS AND ERROR MESSAGES */
+
+.admin-menu-error,
+.admin-menu-message {
+  padding: 0.9rem 1rem;
+  margin-bottom: 1.25rem;
+  border-radius: 5px;
+  font-size: 0.9rem;
+}
+
+.admin-menu-error {
+  color: #a32626;
+  background-color: #fff0f0;
+}
+
+.admin-menu-message {
+  color: #27633b;
+  background-color: #edf8ef;
+}
+
+/* MENU LIST */
+
+.admin-menu-list-section {
+  margin-bottom: 3rem;
+}
+
+.admin-menu-list-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.admin-menu-list-heading h2 {
+  margin-bottom: 0;
+}
+
+.admin-menu-list-heading span {
+  padding: 0.5rem 1rem;
+  color: var(--color-primary);
+  background-color: rgba(156, 61, 27, 0.1);
+  border-radius: 999px;
+  font-size: 0.85rem;
+}
+
+/* INDIVIDUAL MENU ITEMS */
+
+.admin-menu-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.admin-menu-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: 1.5rem;
+  background-color: #fffdf9;
+  border: 1px solid rgba(43, 27, 18, 0.12);
+  border-radius: 6px;
+  box-shadow: 0 3px 12px rgba(43, 27, 18, 0.03);
+}
+
+.admin-menu-item-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.admin-menu-item-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.4rem;
+}
+
+.admin-menu-item-top h3 {
+  color: var(--color-primary);
+  font-size: 1.2rem;
+}
+
+.admin-menu-item-top strong {
+  white-space: nowrap;
+}
+
+.admin-menu-item-category {
+  margin-bottom: 0.75rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  opacity: 0.65;
+}
+
+.admin-menu-item-info > p {
+  margin-bottom: 0.5rem;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.admin-menu-item-ingredients {
+  opacity: 0.8;
+}
+
+/* AVAILABILITY LABELS */
+
+.admin-menu-item-status {
+  margin-top: 0.9rem;
+}
+
+.admin-available,
+.admin-unavailable {
+  display: inline-block;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.admin-available {
+  color: #27633b;
+  background-color: #edf8ef;
+}
+
+.admin-unavailable {
+  color: #a32626;
+  background-color: #fff0f0;
+}
+
+/* ITEM ACTIONS */
+
+.admin-menu-item-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.admin-menu-item-actions button {
+  min-width: 90px;
+  padding: 0.6rem 1rem;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-primary);
+  background: transparent;
+  border: 1px solid var(--color-primary);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.admin-menu-item-actions button:hover {
+  color: var(--color-cream);
+  background-color: var(--color-primary);
+}
+
+.admin-menu-item-actions .admin-delete-button {
+  color: #a32626;
+  border-color: #a32626;
+}
+
+.admin-menu-item-actions .admin-delete-button:hover {
+  color: white;
+  background-color: #a32626;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 700px) {
+  .admin-menu {
+    padding: 3rem 1rem;
+  }
+
+  .admin-menu-form-section {
+    padding: 1.25rem;
+  }
+
+  .admin-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-menu-item {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .admin-menu-item-actions {
+    flex-direction: row;
+    width: 100%;
+  }
+
+  .admin-menu-item-actions button {
+    flex: 1;
+  }
+}
+
+@media (max-width: 450px) {
+  .admin-menu-item-top {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+}

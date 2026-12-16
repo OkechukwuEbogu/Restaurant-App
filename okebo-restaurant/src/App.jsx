@@ -13,6 +13,8 @@ import Login from "./pages/Auth/Login";
 import Signup from "./pages/Auth/Signup";
 import Account from "./pages/Account/Account";
 import AdminRoute from "./components/AdminRoute/AdminRoute";
+import AdminDashboard from "./pages/AdminDashboard/AdminDashboard";
+import AdminMenu from "./pages/AdminMenu/AdminMenu";
 
 function App() {
   return (
@@ -38,7 +40,15 @@ function App() {
           path="/admin"
           element={
             <AdminRoute>
-              <div>Admin Dashboard</div>
+              <AdminDashboard />
+            </AdminRoute>
+          }
+        />
+        <Route
+          path="/admin/menu"
+          element={
+            <AdminRoute>
+              <AdminMenu />
             </AdminRoute>
           }
         />

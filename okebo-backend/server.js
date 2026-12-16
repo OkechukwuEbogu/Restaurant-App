@@ -75,6 +75,57 @@ function requireAdmin(req, res, next) {
 }
 
 // --------------------------------------------------
+// ADMIN DASHBOARD
+// --------------------------------------------------
+
+// GET: Retrieve dashboard statistics.
+app.get("/api/admin/dashboard", requireAdmin, async (req, res) => {
+  try {
+    // Count all orders.
+    const [orders] = await pool.execute("SELECT COUNT(*) AS total FROM orders");
+
+    // Count all reservations.
+    const [reservations] = await pool.execute(
+      "SELECT COUNT(*) AS total FROM reservations",
+    );
+
+    // Count all menu items, including unavailable ones.
+    const [menuItems] = await pool.execute(
+      "SELECT COUNT(*) AS total FROM menu_items",
+    );
+
+    // Count orders that are still pending.
+    const [pendingOrders] = await pool.execute(
+      "SELECT COUNT(*) AS total FROM orders WHERE status = 'pending'",
+    );
+
+    // Retrieve the next five upcoming reservations.
+    const [upcomingReservations] = await pool.execute(
+      `SELECT *
+        FROM reservations
+        WHERE reservation_date >= CURDATE()
+        AND status IN ('pending', 'confirmed')
+        ORDER BY reservation_date, reservation_time
+        LIMIT 5`,
+    );
+
+    res.json({
+      totalOrders: orders[0].total,
+      totalReservations: reservations[0].total,
+      totalMenuItems: menuItems[0].total,
+      pendingOrders: pendingOrders[0].total,
+      upcomingReservations,
+    });
+  } catch (error) {
+    console.error("Dashboard error:", error);
+
+    res.status(500).json({
+      message: "Could not retrieve dashboard information.",
+    });
+  }
+});
+
+// --------------------------------------------------
 // HELPER FUNCTIONS
 // --------------------------------------------------
 
