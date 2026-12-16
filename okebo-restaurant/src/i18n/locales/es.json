@@ -130,12 +130,21 @@
       "Cucumber": "Pepino"
     }
   },
+
   "cart": {
-    "title": "Tu carrito",
+    "your": "Tu",
+    "title": "Carrito",
     "empty": "Tu carrito está vacío.",
-    "checkout": "Continuar al pago",
-    "remove": "Eliminar",
-    "total": "Total"
+    "browseMenu": "Ver el menú",
+    "each": "cada uno",
+    "removeOne": "Quitar uno",
+    "addOne": "Añadir uno",
+    "remove": "Quitar",
+    "fromCart": "del carrito",
+    "orderSummary": "Resumen del pedido",
+    "subtotal": "Subtotal",
+    "checkoutNote": "Podrás elegir entre entrega a domicilio o recogida al finalizar la compra.",
+    "checkout": "Continuar al pago"
   },
   "checkout": {
     "title": "Finalizar compra",

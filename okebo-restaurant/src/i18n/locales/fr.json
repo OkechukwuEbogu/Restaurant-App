@@ -130,12 +130,21 @@
       "Cucumber": "Concombre"
     }
   },
+
   "cart": {
-    "title": "Votre panier",
+    "your": "Votre",
+    "title": "Panier",
     "empty": "Votre panier est vide.",
-    "checkout": "Passer à la caisse",
-    "remove": "Supprimer",
-    "total": "Total"
+    "browseMenu": "Voir le menu",
+    "each": "l'unité",
+    "removeOne": "Retirer un",
+    "addOne": "Ajouter un",
+    "remove": "Retirer",
+    "fromCart": "du panier",
+    "orderSummary": "Récapitulatif de la commande",
+    "subtotal": "Sous-total",
+    "checkoutNote": "Vous choisirez la livraison ou le retrait à la caisse.",
+    "checkout": "Passer à la caisse"
   },
   "checkout": {
     "title": "Paiement",

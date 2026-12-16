@@ -130,12 +130,21 @@
       "Cucumber": "Cucumber"
     }
   },
+
   "cart": {
-    "title": "Your Cart",
+    "your": "Your",
+    "title": "Cart",
     "empty": "Your cart is empty.",
-    "checkout": "Proceed to Checkout",
+    "browseMenu": "Browse the Menu",
+    "each": "each",
+    "removeOne": "Remove one",
+    "addOne": "Add one",
     "remove": "Remove",
-    "total": "Total"
+    "fromCart": "from the cart",
+    "orderSummary": "Order Summary",
+    "subtotal": "Subtotal",
+    "checkoutNote": "You'll choose delivery or pickup at checkout.",
+    "checkout": "Proceed to Checkout"
   },
   "checkout": {
     "title": "Checkout",
