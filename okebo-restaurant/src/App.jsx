@@ -1,4 +1,4 @@
-// App.jsx - the root of the website: navbar on top, page in the middle, footer at the bottom
+// App.jsx - the root of the website
 import Navbar from "./components/Navbar/Navbar";
 import Footer from "./components/Footer/Footer";
 import Home from "./pages/Home/Home";
@@ -12,6 +12,7 @@ import Reservations from "./pages/Reservations/Reservations";
 import Login from "./pages/Auth/Login";
 import Signup from "./pages/Auth/Signup";
 import Account from "./pages/Account/Account";
+import AdminRoute from "./components/AdminRoute/AdminRoute";
 
 function App() {
   return (
@@ -19,19 +20,28 @@ function App() {
       <ScrollHandler />
       <Navbar />
 
-      {/* Only this middle part changes with the URL.
-          The Navbar and Footer sit outside of it, so they appear on every page. */}
+      {/* Only this middle part changes with the URL. */}
       <Routes>
         <Route path="/login" element={<Login />} />
         <Route path="/signup" element={<Signup />} />
         <Route path="/account" element={<Account />} />
+
         <Route path="/" element={<Home />} />
         <Route path="/menu" element={<Menu />} />
         <Route path="/cart" element={<Cart />} />
         <Route path="/checkout" element={<Checkout />} />
-        {/* ":orderId" is the changing part of the address */}
         <Route path="/order/:orderId" element={<OrderConfirmation />} />
         <Route path="/reservations" element={<Reservations />} />
+
+        {/* Only signed-in administrators can access this route */}
+        <Route
+          path="/admin"
+          element={
+            <AdminRoute>
+              <div>Admin Dashboard</div>
+            </AdminRoute>
+          }
+        />
       </Routes>
 
       <Footer />

@@ -49,6 +49,31 @@ app.use(
     },
   }),
 );
+
+// --------------------------------------------------
+// ADMIN AUTHORIZATION MIDDLEWARE
+// --------------------------------------------------
+
+// Only signed-in administrators can continue.
+function requireAdmin(req, res, next) {
+  // Check whether someone is signed in.
+  if (!req.session || !req.session.user) {
+    return res.status(401).json({
+      message: "Please sign in to continue.",
+    });
+  }
+
+  // Check whether the signed-in user is an administrator.
+  if (req.session.user.role !== "admin") {
+    return res.status(403).json({
+      message: "You are not authorized to perform this action.",
+    });
+  }
+
+  // The user is an administrator. Continue to the route.
+  next();
+}
+
 // --------------------------------------------------
 // HELPER FUNCTIONS
 // --------------------------------------------------
@@ -263,7 +288,7 @@ app.get("/api/menu", async (req, res) => {
 });
 
 // GET: Retrieve all menu items, including unavailable ones.
-app.get("/api/menu/all", async (req, res) => {
+app.get("/api/menu/all", requireAdmin, async (req, res) => {
   try {
     const [items] = await pool.execute(
       "SELECT * FROM menu_items ORDER BY menu_item_id",
@@ -280,7 +305,7 @@ app.get("/api/menu/all", async (req, res) => {
 });
 
 // POST: Add a new menu item.
-app.post("/api/menu", async (req, res) => {
+app.post("/api/menu", requireAdmin, async (req, res) => {
   try {
     const {
       name,
@@ -335,7 +360,7 @@ app.post("/api/menu", async (req, res) => {
 });
 
 // PUT: Update an existing menu item.
-app.put("/api/menu/:id", async (req, res) => {
+app.put("/api/menu/:id", requireAdmin, async (req, res) => {
   try {
     const {
       name,
@@ -405,7 +430,7 @@ app.put("/api/menu/:id", async (req, res) => {
 });
 
 // DELETE: Delete a menu item.
-app.delete("/api/menu/:id", async (req, res) => {
+app.delete("/api/menu/:id", requireAdmin, async (req, res) => {
   try {
     const [result] = await pool.execute(
       "DELETE FROM menu_items WHERE menu_item_id = ?",
@@ -651,45 +676,8 @@ app.get("/api/orders/:id", async (req, res) => {
   }
 });
 
-// GET: Retrieve one order.
-app.get("/api/orders/:id", async (req, res) => {
-  try {
-    const [orders] = await pool.execute(
-      "SELECT * FROM orders WHERE order_id = ?",
-      [req.params.id],
-    );
-
-    if (orders.length === 0) {
-      return res.status(404).json({
-        message: "Order not found.",
-      });
-    }
-
-    const order = orders[0];
-
-    const [items] = await pool.execute(
-      `SELECT oi.*, mi.name
-       FROM order_items oi
-       JOIN menu_items mi ON oi.menu_item_id = mi.menu_item_id
-       WHERE oi.order_id = ?`,
-      [req.params.id],
-    );
-
-    order.items = items;
-    order.total_amount = Number(order.total_amount);
-
-    res.json(order);
-  } catch (error) {
-    console.error("Get order error:", error);
-
-    res.status(500).json({
-      message: "Could not retrieve order.",
-    });
-  }
-});
-
 // PUT: Update an order's status.
-app.put("/api/orders/:id", async (req, res) => {
+app.put("/api/orders/:id", requireAdmin, async (req, res) => {
   try {
     const { status } = req.body;
 
@@ -739,7 +727,7 @@ app.put("/api/orders/:id", async (req, res) => {
 });
 
 // DELETE: Delete an order.
-app.delete("/api/orders/:id", async (req, res) => {
+app.delete("/api/orders/:id", requireAdmin, async (req, res) => {
   try {
     const [result] = await pool.execute(
       "DELETE FROM orders WHERE order_id = ?",
@@ -850,7 +838,7 @@ app.post("/api/reservations", async (req, res) => {
 });
 
 // GET: Retrieve all reservations.
-app.get("/api/reservations", async (req, res) => {
+app.get("/api/reservations", requireAdmin, async (req, res) => {
   try {
     const [reservations] = await pool.execute(
       "SELECT * FROM reservations ORDER BY reservation_date, reservation_time",
@@ -867,7 +855,7 @@ app.get("/api/reservations", async (req, res) => {
 });
 
 // PUT: Update a reservation.
-app.put("/api/reservations/:id", async (req, res) => {
+app.put("/api/reservations/:id", requireAdmin, async (req, res) => {
   try {
     const {
       customer_name,
@@ -944,7 +932,7 @@ app.put("/api/reservations/:id", async (req, res) => {
 });
 
 // DELETE: Delete a reservation.
-app.delete("/api/reservations/:id", async (req, res) => {
+app.delete("/api/reservations/:id", requireAdmin, async (req, res) => {
   try {
     const [result] = await pool.execute(
       "DELETE FROM reservations WHERE reservation_id = ?",
