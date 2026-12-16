@@ -32,7 +32,6 @@ export function OrdersProvider({ children }) {
 
     const data = await response.json();
 
-    // Show the backend error if the order could not be placed
     if (!response.ok) {
       throw new Error(data.message || "Could not place order.");
     }
@@ -55,7 +54,22 @@ export function OrdersProvider({ children }) {
     return data;
   };
 
-  const value = { placeOrder, getOrder };
+  // Retrieve all orders belonging to the signed-in customer
+  const getMyOrders = async () => {
+    const response = await fetch(`${API_URL}/orders`, {
+      credentials: "include",
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.message || "Could not retrieve your orders.");
+    }
+
+    return data;
+  };
+
+  const value = { placeOrder, getOrder, getMyOrders };
 
   return (
     <OrdersContext.Provider value={value}>{children}</OrdersContext.Provider>

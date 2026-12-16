@@ -11,7 +11,37 @@
     "admin": "لوحة التحكم",
     "story": "قصتنا",
     "gallery": "المعرض",
-    "visit": "زورونا"
+    "visit": "زورونا",
+    "myOrders": "طلباتي"
+  },
+  "myOrdersPage": {
+    "title": "طلباتي",
+    "subtitle": "استعرض طلباتك وتابع حالتها مع مطعم أوكيبو.",
+    "checkingAccess": "جارٍ التحقق من صلاحية الوصول...",
+    "loading": "جارٍ تحميل طلباتك...",
+    "loadError": "تعذر استرجاع طلباتك.",
+    "tryAgain": "حاول مرة أخرى",
+    "emptyTitle": "لا توجد طلبات حتى الآن",
+    "emptyMessage": "لم تقم بتقديم أي طلب بعد. تصفح قائمتنا واختر ما تشتهيه.",
+    "browseMenu": "تصفح القائمة",
+    "yourOrders": "سجل طلباتك",
+    "order": "طلب",
+    "orders": "طلبات",
+    "orderNumber": "رقم الطلب",
+    "date": "التاريخ",
+    "orderType": "نوع الطلب",
+    "delivery": "التوصيل",
+    "pickup": "الاستلام",
+    "total": "الإجمالي",
+    "viewOrder": "عرض تفاصيل الطلب",
+    "status": {
+      "pending": "تم استلام الطلب",
+      "confirmed": "تم تأكيد الطلب",
+      "preparing": "قيد التحضير",
+      "ready": "جاهز",
+      "delivered": "مكتمل",
+      "cancelled": "ملغى"
+    }
   },
   "home": {
     "heroEyebrow": "مأكولات غرب أفريقيا · صُنعت للمشاركة",
@@ -220,5 +250,30 @@
     "received": "تم استلام طلبك!",
     "status": "حالة الطلب",
     "total": "إجمالي الطلب"
+  },
+  "orderConfirmation": {
+    "loadingTitle": "جارٍ تحميل الطلب...",
+    "confirmedTitle": "تم تأكيد الطلب",
+    "unavailableTitle": "الطلب غير متاح",
+    "retrieving": "جارٍ استرجاع طلبك...",
+    "retrieveError": "تعذر استرجاع طلبك.",
+    "notFound": "لم نتمكن من العثور على هذا الطلب.",
+    "backToMenu": "العودة إلى القائمة",
+    "thankYou": "شكرًا لك",
+    "orderNumber": "رقم الطلب",
+    "placedOn": "تاريخ الطلب",
+    "deliveryTo": "التوصيل إلى",
+    "pickup": "الاستلام",
+    "yourOrder": "طلبك",
+    "total": "الإجمالي",
+    "yourNotes": "ملاحظاتك",
+    "status": {
+      "pending": "تم استلام الطلب",
+      "confirmed": "تم تأكيد الطلب",
+      "preparing": "قيد التحضير",
+      "ready": "جاهز",
+      "delivered": "مكتمل",
+      "cancelled": "ملغى"
+    }
   }
 }

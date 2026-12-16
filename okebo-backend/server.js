@@ -665,6 +665,48 @@ app.post("/api/orders", async (req, res) => {
   }
 });
 
+// GET: Retrieve all orders belonging to the signed-in customer.
+app.get("/api/orders", async (req, res) => {
+  try {
+    // Make sure the customer is signed in.
+    const userId = req.session?.user?.userId;
+
+    if (!userId) {
+      return res.status(401).json({
+        message: "Please sign in to view your orders.",
+      });
+    }
+
+    // Retrieve only this customer's orders.
+    const [orders] = await pool.execute(
+      `SELECT
+        order_id,
+        order_type,
+        total_amount,
+        status,
+        created_at
+       FROM orders
+       WHERE user_id = ?
+       ORDER BY created_at DESC`,
+      [userId],
+    );
+
+    // Convert database amounts into JavaScript numbers.
+    const customerOrders = orders.map((order) => ({
+      ...order,
+      total_amount: Number(order.total_amount),
+    }));
+
+    res.json(customerOrders);
+  } catch (error) {
+    console.error("Get customer orders error:", error);
+
+    res.status(500).json({
+      message: "Could not retrieve your orders.",
+    });
+  }
+});
+
 app.get("/api/orders/:id", async (req, res) => {
   try {
     // Find the requested order.

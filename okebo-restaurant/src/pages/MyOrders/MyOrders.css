@@ -1,0 +1,197 @@
+.my-orders-page {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 70px 24px 90px;
+  min-height: 400px;
+}
+
+.my-orders-banner-text {
+  margin-top: 12px;
+  color: #e7e7f2;
+  font-size: 1rem;
+}
+
+.my-orders-message {
+  text-align: center;
+  color: #5d5048;
+  padding: 50px 20px;
+  font-size: 1.05rem;
+}
+
+.my-orders-empty {
+  max-width: 600px;
+  margin: 20px auto;
+  padding: 45px 25px;
+  text-align: center;
+  background: #fffaf3;
+  border: 1px solid #eadfd2;
+  border-radius: 12px;
+}
+
+.my-orders-empty h2 {
+  color: #35251e;
+  margin-bottom: 12px;
+  font-size: 1.6rem;
+}
+
+.my-orders-empty p {
+  color: #74665d;
+  line-height: 1.7;
+  margin-bottom: 24px;
+}
+
+.my-orders-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.my-orders-heading h2 {
+  color: #35251e;
+  font-size: 1.7rem;
+}
+
+.my-orders-heading p {
+  color: #806f63;
+}
+
+.my-orders-list {
+  display: grid;
+  gap: 20px;
+}
+
+.my-order-card {
+  background: #fffaf3;
+  border: 1px solid #eadfd2;
+  border-radius: 12px;
+  padding: 25px;
+  box-shadow: 0 4px 15px rgba(53, 37, 30, 0.05);
+}
+
+.my-order-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #eadfd2;
+}
+
+.my-order-label {
+  color: #806f63;
+  font-size: 0.85rem;
+  margin-bottom: 5px;
+}
+
+.my-order-top h3 {
+  color: #35251e;
+  font-size: 1.3rem;
+}
+
+.my-order-status {
+  display: inline-block;
+  padding: 7px 13px;
+  border-radius: 30px;
+  background: #f0e8dc;
+  color: #6d5140;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.status-pending {
+  background: #fff0d5;
+  color: #895b14;
+}
+
+.status-confirmed,
+.status-ready {
+  background: #e2f1e5;
+  color: #28633a;
+}
+
+.status-preparing {
+  background: #e5edf8;
+  color: #31577f;
+}
+
+.status-delivered {
+  background: #e4eee8;
+  color: #315d45;
+}
+
+.status-cancelled {
+  background: #f8e3e0;
+  color: #9b3930;
+}
+
+.my-order-details {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  padding: 22px 0;
+}
+
+.my-order-details span {
+  display: block;
+  color: #806f63;
+  font-size: 0.85rem;
+  margin-bottom: 7px;
+}
+
+.my-order-details p {
+  color: #35251e;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.my-order-footer {
+  display: flex;
+  justify-content: flex-end;
+  border-top: 1px solid #eadfd2;
+  padding-top: 18px;
+}
+
+.my-order-link {
+  color: #b34f35;
+  font-weight: 700;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.my-order-link:hover {
+  color: #783421;
+  text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+  .my-orders-page {
+    padding: 45px 16px 65px;
+  }
+
+  .my-orders-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .my-order-card {
+    padding: 20px 16px;
+  }
+
+  .my-order-details {
+    grid-template-columns: 1fr 1fr;
+    gap: 20px 12px;
+  }
+
+  .my-order-top {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .my-order-footer {
+    justify-content: flex-start;
+  }
+}

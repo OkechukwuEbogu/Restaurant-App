@@ -11,7 +11,37 @@
     "admin": "Tableau de bord",
     "story": "Notre histoire",
     "gallery": "Galerie",
-    "visit": "Visitez-nous"
+    "visit": "Visitez-nous",
+    "myOrders": "Mes commandes"
+  },
+  "myOrdersPage": {
+    "title": "Mes commandes",
+    "subtitle": "Consultez et suivez vos commandes chez Okẹ́bo.",
+    "checkingAccess": "Vérification de l'accès...",
+    "loading": "Chargement de vos commandes...",
+    "loadError": "Impossible de récupérer vos commandes.",
+    "tryAgain": "Réessayer",
+    "emptyTitle": "Aucune commande pour le moment",
+    "emptyMessage": "Vous n'avez pas encore passé de commande. Découvrez notre menu et trouvez quelque chose de délicieux.",
+    "browseMenu": "Voir le menu",
+    "yourOrders": "Historique de vos commandes",
+    "order": "commande",
+    "orders": "commandes",
+    "orderNumber": "Numéro de commande",
+    "date": "Date",
+    "orderType": "Type de commande",
+    "delivery": "Livraison",
+    "pickup": "À emporter",
+    "total": "Total",
+    "viewOrder": "Voir les détails",
+    "status": {
+      "pending": "Commande reçue",
+      "confirmed": "Commande confirmée",
+      "preparing": "En préparation",
+      "ready": "Prête",
+      "delivered": "Terminée",
+      "cancelled": "Annulée"
+    }
   },
   "home": {
     "heroEyebrow": "Cuisine ouest-africaine · À partager",
@@ -220,5 +250,30 @@
     "received": "Votre commande a été reçue !",
     "status": "Statut de la commande",
     "total": "Total de la commande"
+  },
+  "orderConfirmation": {
+    "loadingTitle": "Chargement de la commande...",
+    "confirmedTitle": "Commande confirmée",
+    "unavailableTitle": "Commande indisponible",
+    "retrieving": "Récupération de votre commande...",
+    "retrieveError": "Impossible de récupérer votre commande.",
+    "notFound": "Nous n'avons pas trouvé cette commande.",
+    "backToMenu": "Retour au menu",
+    "thankYou": "Merci",
+    "orderNumber": "Numéro de commande",
+    "placedOn": "Passée le",
+    "deliveryTo": "Livraison à",
+    "pickup": "À emporter",
+    "yourOrder": "Votre commande",
+    "total": "Total",
+    "yourNotes": "Vos notes",
+    "status": {
+      "pending": "Commande reçue",
+      "confirmed": "Commande confirmée",
+      "preparing": "En préparation",
+      "ready": "Prête",
+      "delivered": "Terminée",
+      "cancelled": "Annulée"
+    }
   }
 }

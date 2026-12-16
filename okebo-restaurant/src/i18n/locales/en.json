@@ -11,7 +11,37 @@
     "admin": "Admin Dashboard",
     "story": "Our Story",
     "gallery": "Gallery",
-    "visit": "Visit"
+    "visit": "Visit",
+    "myOrders": "My Orders"
+  },
+  "myOrdersPage": {
+    "title": "My Orders",
+    "subtitle": "View and track your orders with Okẹ́bo.",
+    "checkingAccess": "Checking access...",
+    "loading": "Loading your orders...",
+    "loadError": "Could not retrieve your orders.",
+    "tryAgain": "Try Again",
+    "emptyTitle": "No orders yet",
+    "emptyMessage": "You haven't placed any orders yet. Explore our menu and find something delicious.",
+    "browseMenu": "Browse the Menu",
+    "yourOrders": "Your Order History",
+    "order": "order",
+    "orders": "orders",
+    "orderNumber": "Order Number",
+    "date": "Date",
+    "orderType": "Order Type",
+    "delivery": "Delivery",
+    "pickup": "Pickup",
+    "total": "Total",
+    "viewOrder": "View Order Details",
+    "status": {
+      "pending": "Order received",
+      "confirmed": "Order confirmed",
+      "preparing": "Being prepared",
+      "ready": "Ready",
+      "delivered": "Completed",
+      "cancelled": "Cancelled"
+    }
   },
   "home": {
     "heroEyebrow": "West African cooking · Made to share",
@@ -220,5 +250,30 @@
     "received": "Your order has been received!",
     "status": "Order Status",
     "total": "Order Total"
+  },
+  "orderConfirmation": {
+    "loadingTitle": "Loading order...",
+    "confirmedTitle": "Order confirmed",
+    "unavailableTitle": "Order unavailable",
+    "retrieving": "Retrieving your order...",
+    "retrieveError": "Could not retrieve your order.",
+    "notFound": "We couldn't find that order.",
+    "backToMenu": "Back to the Menu",
+    "thankYou": "Thank you",
+    "orderNumber": "Order number",
+    "placedOn": "Placed on",
+    "deliveryTo": "Delivery to",
+    "pickup": "Pickup",
+    "yourOrder": "Your order",
+    "total": "Total",
+    "yourNotes": "Your notes",
+    "status": {
+      "pending": "Order received",
+      "confirmed": "Order confirmed",
+      "preparing": "Being prepared",
+      "ready": "Ready",
+      "delivered": "Completed",
+      "cancelled": "Cancelled"
+    }
   }
 }

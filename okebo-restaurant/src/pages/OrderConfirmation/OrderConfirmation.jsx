@@ -2,21 +2,33 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { useOrders } from "../../context/OrdersContext";
+import { useTranslation } from "react-i18next";
 import "./OrderConfirmation.css";
 
-// The text shown for each order status
-const statusLabels = {
-  pending: "Order received",
-  confirmed: "Order confirmed",
-  preparing: "Being prepared",
-  ready: "Ready",
-  delivered: "Completed",
-  cancelled: "Cancelled",
+// Map the selected language to a date formatting locale
+const localeMap = {
+  en: "en-CA",
+  fr: "fr-CA",
+  es: "es-ES",
+  ar: "ar",
+};
+
+// Translation keys for each order status
+const statusKeys = {
+  pending: "orderConfirmation.status.pending",
+  confirmed: "orderConfirmation.status.confirmed",
+  preparing: "orderConfirmation.status.preparing",
+  ready: "orderConfirmation.status.ready",
+  delivered: "orderConfirmation.status.delivered",
+  cancelled: "orderConfirmation.status.cancelled",
 };
 
 function OrderConfirmation() {
   const { orderId } = useParams();
   const { getOrder } = useOrders();
+  const { t, i18n } = useTranslation();
+
+  const locale = localeMap[i18n.language.split("-")[0]] || "en-CA";
 
   // Store the order retrieved from the backend
   const [order, setOrder] = useState(null);
@@ -35,14 +47,25 @@ function OrderConfirmation() {
         const data = await getOrder(orderId);
         setOrder(data);
       } catch (error) {
-        setError(error.message || "Could not retrieve your order.");
+        setError(error.message || t("orderConfirmation.retrieveError"));
       } finally {
         setLoading(false);
       }
     };
 
     fetchOrder();
-  }, [orderId, getOrder]);
+  }, [orderId, getOrder, t]);
+
+  // Translate the order status
+  const getStatusLabel = (status) => {
+    const key = statusKeys[status];
+    return key ? t(key) : status;
+  };
+
+  // Format the order date using the selected language
+  const formatOrderDate = (date) => {
+    return new Date(date).toLocaleString(locale);
+  };
 
   return (
     <main>
@@ -52,10 +75,10 @@ function OrderConfirmation() {
           <h1 className="section-title">
             <span className="accent">
               {loading
-                ? "Loading order..."
+                ? t("orderConfirmation.loadingTitle")
                 : order
-                  ? "Order confirmed"
-                  : "Order unavailable"}
+                  ? t("orderConfirmation.confirmedTitle")
+                  : t("orderConfirmation.unavailableTitle")}
             </span>
           </h1>
         </div>
@@ -65,20 +88,20 @@ function OrderConfirmation() {
         {/* Loading message */}
         {loading ? (
           <div className="order-missing">
-            <p>Retrieving your order...</p>
+            <p>{t("orderConfirmation.retrieving")}</p>
           </div>
         ) : !order ? (
           // Show an error if the order cannot be retrieved
           <div className="order-missing">
-            <p>{error || "We couldn't find that order."}</p>
+            <p>{error || t("orderConfirmation.notFound")}</p>
             <Link to="/menu" className="btn btn-primary">
-              Back to the Menu
+              {t("orderConfirmation.backToMenu")}
             </Link>
           </div>
         ) : (
           <div className="order-card">
             <h2 className="order-thanks">
-              Thank you,{" "}
+              {t("orderConfirmation.thankYou")},{" "}
               <span className="accent">
                 {order.customer_name.split(" ")[0]}.
               </span>
@@ -86,21 +109,28 @@ function OrderConfirmation() {
 
             <div className="order-card-header">
               <div>
-                <p className="order-label">Order number</p>
+                <p className="order-label">
+                  {t("orderConfirmation.orderNumber")}
+                </p>
                 <p className="order-number">{order.order_id}</p>
               </div>
 
               <span className="order-status">
-                {statusLabels[order.status] || order.status}
+                {getStatusLabel(order.status)}
               </span>
             </div>
 
-            <p>Placed on {new Date(order.created_at).toLocaleString()}</p>
+            <p>
+              {t("orderConfirmation.placedOn")}{" "}
+              {formatOrderDate(order.created_at)}
+            </p>
 
             {/* Delivery or pickup details */}
             <div>
               <h3 className="order-section-title">
-                {order.order_type === "delivery" ? "Delivery to" : "Pickup"}
+                {order.order_type === "delivery"
+                  ? t("orderConfirmation.deliveryTo")
+                  : t("orderConfirmation.pickup")}
               </h3>
 
               {order.order_type === "delivery" ? (
@@ -116,7 +146,9 @@ function OrderConfirmation() {
 
             {/* The dishes */}
             <div>
-              <h3 className="order-section-title">Your order</h3>
+              <h3 className="order-section-title">
+                {t("orderConfirmation.yourOrder")}
+              </h3>
 
               <ul className="order-items">
                 {order.items.map((item) => (
@@ -135,20 +167,22 @@ function OrderConfirmation() {
 
             {/* Total calculated by the backend */}
             <div className="order-total">
-              <span>Total</span>
+              <span>{t("orderConfirmation.total")}</span>
               <span>${Number(order.total_amount).toFixed(2)}</span>
             </div>
 
             {/* Customer notes */}
             {order.order_notes && (
               <div>
-                <h3 className="order-section-title">Your notes</h3>
+                <h3 className="order-section-title">
+                  {t("orderConfirmation.yourNotes")}
+                </h3>
                 <p>{order.order_notes}</p>
               </div>
             )}
 
             <Link to="/menu" className="btn btn-primary order-button">
-              Back to the Menu
+              {t("orderConfirmation.backToMenu")}
             </Link>
           </div>
         )}

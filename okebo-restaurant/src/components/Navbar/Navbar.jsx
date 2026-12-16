@@ -13,11 +13,8 @@ function Navbar() {
 
   const { cartCount } = useCart();
   const { currentUser, loading, signout } = useAuth();
-
-  // Access the translation function and current language
   const { t, i18n } = useTranslation();
 
-  // Get the first letter of the user's email.
   const userInitial = currentUser?.email?.charAt(0).toUpperCase();
 
   // Handle scrolling.
@@ -31,7 +28,7 @@ function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // Change the website language and close the dropdown
+  // Change the website language and close the dropdown.
   const handleLanguageChange = (language) => {
     i18n.changeLanguage(language);
     setLanguageOpen(false);
@@ -70,6 +67,10 @@ function Navbar() {
         {/* Links for signed-in customers and administrators. */}
         {!loading && currentUser && (
           <>
+            {currentUser.role === "customer" && (
+              <Link to="/my-orders">{t("navbar.myOrders")}</Link>
+            )}
+
             {currentUser.role === "admin" && (
               <Link to="/admin">{t("navbar.admin")}</Link>
             )}

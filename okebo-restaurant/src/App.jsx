@@ -15,6 +15,7 @@ import Account from "./pages/Account/Account";
 import AdminRoute from "./components/AdminRoute/AdminRoute";
 import AdminDashboard from "./pages/AdminDashboard/AdminDashboard";
 import AdminMenu from "./pages/AdminMenu/AdminMenu";
+import MyOrders from "./pages/MyOrders/MyOrders";
 
 function App() {
   return (
@@ -34,6 +35,7 @@ function App() {
         <Route path="/checkout" element={<Checkout />} />
         <Route path="/order/:orderId" element={<OrderConfirmation />} />
         <Route path="/reservations" element={<Reservations />} />
+        <Route path="/my-orders" element={<MyOrders />} />
 
         {/* Only signed-in administrators can access this route */}
         <Route

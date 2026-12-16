@@ -11,7 +11,37 @@
     "admin": "Panel de administración",
     "story": "Nuestra historia",
     "gallery": "Galería",
-    "visit": "Visítanos"
+    "visit": "Visítanos",
+    "myOrders": "Mis pedidos"
+  },
+  "myOrdersPage": {
+    "title": "Mis pedidos",
+    "subtitle": "Consulta y sigue tus pedidos en Okẹ́bo.",
+    "checkingAccess": "Comprobando acceso...",
+    "loading": "Cargando tus pedidos...",
+    "loadError": "No se pudieron recuperar tus pedidos.",
+    "tryAgain": "Intentar de nuevo",
+    "emptyTitle": "Todavía no tienes pedidos",
+    "emptyMessage": "Aún no has realizado ningún pedido. Explora nuestro menú y encuentra algo delicioso.",
+    "browseMenu": "Ver el menú",
+    "yourOrders": "Historial de pedidos",
+    "order": "pedido",
+    "orders": "pedidos",
+    "orderNumber": "Número de pedido",
+    "date": "Fecha",
+    "orderType": "Tipo de pedido",
+    "delivery": "Entrega a domicilio",
+    "pickup": "Recogida",
+    "total": "Total",
+    "viewOrder": "Ver detalles del pedido",
+    "status": {
+      "pending": "Pedido recibido",
+      "confirmed": "Pedido confirmado",
+      "preparing": "En preparación",
+      "ready": "Listo",
+      "delivered": "Completado",
+      "cancelled": "Cancelado"
+    }
   },
   "home": {
     "heroEyebrow": "Cocina de África Occidental · Para compartir",
@@ -220,5 +250,30 @@
     "received": "¡Hemos recibido tu pedido!",
     "status": "Estado del pedido",
     "total": "Total del pedido"
+  },
+  "orderConfirmation": {
+    "loadingTitle": "Cargando pedido...",
+    "confirmedTitle": "Pedido confirmado",
+    "unavailableTitle": "Pedido no disponible",
+    "retrieving": "Recuperando tu pedido...",
+    "retrieveError": "No se pudo recuperar tu pedido.",
+    "notFound": "No encontramos ese pedido.",
+    "backToMenu": "Volver al menú",
+    "thankYou": "Gracias",
+    "orderNumber": "Número de pedido",
+    "placedOn": "Realizado el",
+    "deliveryTo": "Dirección de entrega",
+    "pickup": "Recogida",
+    "yourOrder": "Tu pedido",
+    "total": "Total",
+    "yourNotes": "Tus notas",
+    "status": {
+      "pending": "Pedido recibido",
+      "confirmed": "Pedido confirmado",
+      "preparing": "En preparación",
+      "ready": "Listo",
+      "delivered": "Completado",
+      "cancelled": "Cancelado"
+    }
   }
 }
