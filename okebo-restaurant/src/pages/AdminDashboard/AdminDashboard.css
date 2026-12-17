@@ -37,8 +37,8 @@
 
 .dashboard-stats {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-  gap: 1.25rem;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1rem;
   margin-bottom: 4rem;
 }
 
@@ -191,5 +191,40 @@
 
   .dashboard-stat-card {
     padding: 1.25rem;
+  }
+}
+/* ---------- Clickable dashboard cards ---------- */
+
+.dashboard-stat-link {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.dashboard-stat-link:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 18px rgba(43, 27, 18, 0.12);
+}
+
+.stat-card-action {
+  display: inline-block;
+  margin-top: 0.8rem;
+  color: var(--color-primary);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+@media (max-width: 1000px) {
+  .dashboard-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 650px) {
+  .dashboard-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }

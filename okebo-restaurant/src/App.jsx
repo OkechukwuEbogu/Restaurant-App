@@ -17,6 +17,7 @@ import AdminDashboard from "./pages/AdminDashboard/AdminDashboard";
 import AdminMenu from "./pages/AdminMenu/AdminMenu";
 import MyOrders from "./pages/MyOrders/MyOrders";
 import Reviews from "./pages/Reviews/Reviews";
+import AdminReviews from "./pages/AdminReviews/AdminReviews";
 
 function App() {
   return (
@@ -53,6 +54,14 @@ function App() {
           element={
             <AdminRoute>
               <AdminMenu />
+            </AdminRoute>
+          }
+        />
+        <Route
+          path="/admin/reviews"
+          element={
+            <AdminRoute>
+              <AdminReviews />
             </AdminRoute>
           }
         />

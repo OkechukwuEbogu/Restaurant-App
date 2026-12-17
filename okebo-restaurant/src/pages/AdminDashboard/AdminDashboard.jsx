@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import { useAuth } from "../../context/AuthContext";
 import API_URL from "../../services/api";
+import { Link } from "react-router-dom";
 import "./AdminDashboard.css";
 
 // Format the reservation date without changing its calendar day.
@@ -79,6 +80,7 @@ function AdminDashboard() {
   }
 
   // The four main dashboard statistics.
+  // The dashboard statistics and their destination pages.
   const statistics = [
     {
       title: "Total Orders",
@@ -94,11 +96,18 @@ function AdminDashboard() {
       title: "Menu Items",
       value: dashboard.totalMenuItems,
       icon: "🍽️",
+      link: "/admin/menu",
     },
     {
       title: "Pending Orders",
       value: dashboard.pendingOrders,
       icon: "⏳",
+    },
+    {
+      title: "Customer Reviews",
+      value: "View Insights",
+      icon: "⭐",
+      link: "/admin/reviews",
     },
   ];
 
@@ -117,16 +126,36 @@ function AdminDashboard() {
 
       {/* Statistics cards */}
       <section className="dashboard-stats">
-        {statistics.map((statistic) => (
-          <article className="dashboard-stat-card" key={statistic.title}>
-            <div className="stat-card-top">
-              <span className="stat-icon">{statistic.icon}</span>
-              <span className="stat-title">{statistic.title}</span>
-            </div>
+        {statistics.map((statistic) => {
+          const cardContent = (
+            <>
+              <div className="stat-card-top">
+                <span className="stat-icon">{statistic.icon}</span>
+                <span className="stat-title">{statistic.title}</span>
+              </div>
 
-            <p className="stat-value">{statistic.value}</p>
-          </article>
-        ))}
+              <p className="stat-value">{statistic.value}</p>
+
+              {statistic.link && (
+                <span className="stat-card-action">Click to manage →</span>
+              )}
+            </>
+          );
+
+          return statistic.link ? (
+            <Link
+              to={statistic.link}
+              className="dashboard-stat-card dashboard-stat-link"
+              key={statistic.title}
+            >
+              {cardContent}
+            </Link>
+          ) : (
+            <article className="dashboard-stat-card" key={statistic.title}>
+              {cardContent}
+            </article>
+          );
+        })}
       </section>
 
       {/* Upcoming reservations */}
